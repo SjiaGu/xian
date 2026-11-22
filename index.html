@@ -2698,7 +2698,7 @@
       ['8mm', '10mm', '12mm'].map(function (size) {
         return '<button class="buy-btn" type="button" data-size="' + size + '">' + size + '</button>';
       }).join('') + '</div>' +
-      '<p class="card-made-note" hidden>12mm 按单制作，下单后现做 · 约 <span class="bf-ph">【○ 天】</span>发</p>' +
+      '<p class="card-made-note" hidden>12mm 按单制作，下单后现做 · 约一周发</p>' +
       '<button class="card-add" type="button">加入购物车</button>';
   }
   var plainGrid = document.getElementById('plain-grid');
@@ -3741,7 +3741,7 @@
       '<div class="bf-prod-buy"><span class="bf-pills">' + bfPills(selSize) + '</span>' +
       '<span class="bf-prod-price">¥' + BF_PLAIN_PRICE[selSize] + '</span>' +
       '<span class="bf-addzone"></span></div>' +
-      '<p class="bf-made-note"' + (selSize === 12 ? '' : ' hidden') + '>12mm 按单制作，下单后现做 · 约 <span class="bf-ph">【○ 天】</span>发</p>' +
+      '<p class="bf-made-note"' + (selSize === 12 ? '' : ' hidden') + '>12mm 按单制作，下单后现做 · 约一周发</p>' +
       '</div></div>';
   }
   function bfDesignRow(name, sub, img) {
