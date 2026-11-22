@@ -218,7 +218,8 @@
   .story .slogan { font-size: clamp(21px, 2.8vw, 27px); font-weight: 500; letter-spacing: .12em; margin-bottom: 22px; line-height: 1.6; }
   .story-text p { color: var(--ink); margin-bottom: 16px; font-size: 16px; }
   .story-text p.lead { color: var(--ink); font-size: 16px; }
-  .story-points { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .story-points { display: flex; gap: 26px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .story-points > div { flex: 1 1 0; min-width: 0; }
   .story-points div .sp-t { font-size: 15px; font-weight: 500; letter-spacing: .1em; color: var(--brown-deep); }
   .story-points div .sp-d { font-size: 13.5px; color: var(--ink-soft); }
 
@@ -287,7 +288,12 @@
   .grid .card { min-width: 0; }
   @media (min-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
   @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
-  @media (max-width: 559px) { .grid { gap: 12px; } .card { padding: 18px 13px 16px; } .realm-card.has-art { padding: 10px 10px 2px; } }
+  @media (max-width: 559px) {
+    .story-points { gap: 14px; }
+    .story-points .sp-t { font-size: 14px; }
+    .story-points .sp-d { font-size: 12.5px; line-height: 1.6; margin-top: 3px; }
+    .story-points .sp-d span { display: block; }
+    .story-points .sp-d .sp-dot { display: none; } .grid { gap: 12px; } .card { padding: 18px 13px 16px; } .realm-card.has-art { padding: 10px 10px 2px; } }
   @media (max-width: 959px) { .grid .card:last-child { grid-column: 1 / -1; } }
   /* 素串 8 款专用：桌面四列两行，整齐对称收尾，不再有最后一块掉下去 */
   .grid-plain .card:last-child { grid-column: auto; }
@@ -988,6 +994,7 @@
     .cat-list a { flex-wrap: wrap; gap: 8px 12px; }
     .cat-list .cat-desc { margin-left: 0; text-align: left; flex-basis: 100%; }
     .cat-list .cat-arrow { display: none; }
+    .cat-list .cat-title .ct-b { display: block; }
   }
   .daily-new-card { margin-top: 18px; }
   article[id] { scroll-margin-top: 72px; }
@@ -1754,9 +1761,9 @@
           <p>我们不制造焦虑，只提供一点触手可及的东方气息。希望你在通勤路上、工位间隙低头时，闻到一缕淡淡的香韵，触到晶石的微凉 —— 这串小东西<span class="nobr">陪着你，慢慢松弛下来。</span></p>
         </div>
         <div class="story-points">
-          <div><div class="sp-t">古法为底</div><div class="sp-d">传统合香方 · 手工成珠</div></div>
-          <div><div class="sp-t">当代为形</div><div class="sp-d">轻巧腕饰 · 日常可戴</div></div>
-          <div><div class="sp-t">清静为意</div><div class="sp-d">不喧哗 · 只陪伴</div></div>
+          <div><div class="sp-t">古法为底</div><div class="sp-d"><span>传统合香方</span><span class="sp-dot"> · </span><span>手工成珠</span></div></div>
+          <div><div class="sp-t">当代为形</div><div class="sp-d"><span>轻巧腕饰</span><span class="sp-dot"> · </span><span>日常可戴</span></div></div>
+          <div><div class="sp-t">清静为意</div><div class="sp-d"><span>不喧哗</span><span class="sp-dot"> · </span><span>只陪伴</span></div></div>
         </div>
       </div>
     </div>
@@ -2129,7 +2136,7 @@
       <ul class="cat-list">
         <li><a href="#daily-1" data-article="daily-1" aria-expanded="false"><span class="cat-no">第一篇</span><span class="cat-title">《不用点的香》</span><span class="cat-desc">不点火、不冒烟，串起来戴在腕上的香</span><span class="cat-arrow">→</span></a></li>
         <li><a href="#daily-2" data-article="daily-2" aria-expanded="false"><span class="cat-no">第二篇</span><span class="cat-title">《一颗珠子，要走多少天》</span><span class="cat-desc">粉要阴干，泥要醒，珠要慢慢定型</span><span class="cat-arrow">→</span></a></li>
-        <li><a href="#daily-3" data-article="daily-3" aria-expanded="false"><span class="cat-no">第三篇</span><span class="cat-title">《沉香、檀香、龙涎，闻起来到底差在哪》</span><span class="cat-desc">深、暖、留，三种香材的性情</span><span class="cat-arrow">→</span></a></li>
+        <li><a href="#daily-3" data-article="daily-3" aria-expanded="false"><span class="cat-no">第三篇</span><span class="cat-title"><span>《沉香、檀香、龙涎，</span><span class="ct-b">闻起来到底差在哪》</span></span><span class="cat-desc">深、暖、留，三种香材的性情</span><span class="cat-arrow">→</span></a></li>
         <li><a href="#daily-4" data-article="daily-4" aria-expanded="false"><span class="cat-no">第四篇</span><span class="cat-title">《古人把香戴在身上》</span><span class="cat-desc">从香囊到十八子，香随人走了两千年</span><span class="cat-arrow">→</span></a></li>
         <li><a href="#daily-5" data-article="daily-5" aria-expanded="false"><span class="cat-no">第五篇</span><span class="cat-title">《线香点着之后，别急着走开》</span><span class="cat-desc">把一支香点好、放好、陪它烧完</span><span class="cat-arrow">→</span></a></li>
       </ul>
