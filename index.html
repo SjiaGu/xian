@@ -152,7 +152,7 @@
   .hero .wrap {
     position: relative; z-index: 1;
     margin-top: calc(-1 * clamp(72px, 24vw, 576px));
-    padding-top: 0; padding-bottom: clamp(56px, 7vw, 84px); max-width: 900px;
+    padding-top: 0; padding-bottom: clamp(44px, 6vw, 84px); max-width: 900px;
   }
   /* ：文字组羽化衬底——一层与页面同底色的 radial 渐变，中心极淡、
      向外完全化开，看不出色块边界，只把压在淡烟上的小字托清楚；本版落点烟色
@@ -187,7 +187,7 @@
      text-wrap: balance 兜底均衡断行，不留孤字与两三字的短尾行。 */
   .hero-lead { color: var(--ink-soft); font-size: 14.5px; margin: 24px auto 0; max-width: 520px; text-wrap: balance; }
   .hero-lead .lead-line { display: block; text-wrap: balance; }
-  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 32px; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
 
   /* ===== 认识仙 · 香与石 ===== */
   .concept { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -477,6 +477,19 @@
   }
   .card .buy-btn:hover { color: var(--brown-soft); }
   .card .buy-btn:active { color: var(--brown); text-decoration: underline; text-underline-offset: 4px; }
+  /* 走查改版：珠径键改「只选档」——选中态用淡金底＋加粗标明当前档，价格随档变；
+     加购改走组下方独立的「加入购物车」键，不再点珠径即跳页。 */
+  .card .buy-btn.on { background: rgba(176, 148, 104, .16); font-weight: 600; }
+  .card .card-add {
+    display: block; width: 100%; margin-top: 2px; padding: 9px 0 8px;
+    background: transparent; border: 1px solid var(--brown-soft); border-radius: 2px;
+    color: var(--brown-deep); font-size: 13px; letter-spacing: .22em; text-indent: .22em;
+    cursor: pointer; transition: background .25s, color .25s;
+  }
+  .card .card-add:hover { background: var(--brown-deep); color: var(--paper); }
+  .card .card-made-note { font-size: 11.5px; color: var(--muted); margin: 6px 0 0; letter-spacing: .04em; }
+  /* 首屏价格锚点小字：头图不动，只在按钮行下方添一行 */
+  .hero-prices { margin-top: 16px; font-size: 12px; letter-spacing: .18em; color: var(--muted); }
   /* 四列窄带（960–1150px）：卡内容宽最窄约 175px，等分后每键约
      45px；键字号收到 13px、字距 .02em，「12mm」约 39px，留足余量。 */
   @media (min-width: 960px) and (max-width: 1150px) {
@@ -1374,6 +1387,29 @@
   }
   .bf-field input:focus, .bf-field textarea:focus { outline: 1px solid var(--brown); outline-offset: 0; }
   .bf-err { font-size: 13px; color: #A4553F; line-height: 1.7; margin: 4px 0 0; }
+  /* 走查改版：安心信息块（计价页与提交键上方各一处；发货天数与退换口径是占位，等 Scarlett 给数字） */
+  .bf-assure { margin: 14px 0 4px; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; }
+  .bf-assure p { font-size: 12.5px; line-height: 1.9; color: var(--ink-soft); margin: 0; }
+  .bf-ph { background: #F5E3B8; padding: 0 5px; border-radius: 2px; font-weight: 600; color: var(--brown-deep); white-space: nowrap; }
+  /* 走查改版：结算表单顶部固定订单摘要 */
+  .bf-sumbar { position: sticky; top: 0; z-index: 5; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; line-height: 1.8; color: var(--ink-soft); }
+  .bf-sumbar b { color: var(--brown-deep); }
+  .bf-sumbar .bf-sum-total { display: block; margin-top: 2px; }
+  /* 走查改版：校验报错贴到对应格子旁 */
+  .bf-ferr { font-size: 12.5px; color: #A4553F; line-height: 1.6; margin: 5px 0 0; }
+  .bf-field.err input, .bf-field.err textarea { border-color: #A4553F; }
+  /* 走查改版：换购戒指配对信息＋实拍图占位 */
+  .bf-ring-pair { font-size: 12.5px; line-height: 1.85; color: var(--ink-soft); margin: 8px 0 0; }
+  .bf-ring-pair b { color: var(--brown-deep); font-weight: 600; }
+  .bf-ring-imgph { margin-top: 10px; border: 1px dashed var(--brown-soft); border-radius: 3px; padding: 18px 0; text-align: center; font-size: 12px; letter-spacing: .14em; color: var(--muted); }
+  /* 走查改版：货架 12mm 按单制作说明（选到 12mm 才出现） */
+  .bf-made-note { font-size: 12px; color: var(--muted); margin: 6px 0 0; letter-spacing: .03em; }
+  /* 走查改版：设计款详情购买行旁的尺寸说明 */
+  .rd-size-note { font-size: 12.5px; color: var(--muted); letter-spacing: .05em; margin: 8px 2px 0; }
+  /* 走查改版：全站统一加购反馈条（点按去结算） */
+  #bf-toast { position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 16px); z-index: 410; background: var(--brown-deep); color: var(--paper); font-size: 13.5px; letter-spacing: .05em; padding: 11px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; max-width: calc(100vw - 40px); text-align: center; cursor: pointer; box-shadow: 0 6px 24px rgba(43,36,28,.25); }
+  #bf-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  #bf-toast .bf-toast-go { text-decoration: underline; text-underline-offset: 3px; margin-left: 8px; white-space: nowrap; }
   .bf-form-note { font-size: 12px; color: var(--ink-soft); text-align: center; margin: 10px 0 0; }
   .bf-done-warn { font-size: 13px; color: #A4553F; line-height: 1.7; margin: 0 0 14px; }
   .bf-order-no { font-size: 24px; letter-spacing: .14em; color: var(--ink); margin: 2px 0 8px; }
@@ -1672,6 +1708,7 @@
       <button class="btn solid" id="hero-buy" type="button"><svg class="buy-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 11.2a1.6 1.6 0 0 1-1.6 1.5H7.9a1.6 1.6 0 0 1-1.6-1.5L5.2 8z"/><path d="M8.6 10.2V6.7a3.4 3.4 0 0 1 6.8 0v3.5"/></svg>选物购香</button>
       <a class="btn" href="#series">看设计款 · 七境</a>
     </div>
+    <p class="hero-prices">素串 ¥188 起 · 设计款 ¥498 · 全场包邮</p>
   </div>
 </header>
 
@@ -2430,15 +2467,17 @@
 <div class="realm-detail rd-overlay" id="realm-detail" role="dialog" aria-modal="true" aria-label="七境 · 产品详情" aria-hidden="true">
   <div class="rd-top">
     <span class="rd-top-name">设计款 · 七境</span>
+    <button class="art-close rd-top-close" id="rd-share" type="button">复制链接</button>
     <button class="art-close rd-top-close rd-close-btn" type="button">回到七境 ↑</button>
   </div>
   <div class="rd-scroll" id="rd-scroll">
     <div class="rd-view">
       <figure class="pd-fig zutu" id="rd-fig"><img id="rd-img" alt="" width="1000" height="1919"></figure>
-      <figure class="pd-fig zutu" id="rd-fig-hall" style="display:none"><img id="rd-img-hall" alt="玄岫氛围图：白色建筑空间里一束天光斜落，黑衣人影立在光中" width="1000" height="1333" loading="lazy"></figure>
+      <figure class="pd-fig zutu" id="rd-fig-hall" style="display:none"><img id="rd-img-hall" alt="七境氛围图" width="1000" height="1333" loading="lazy"></figure>
       <div class="pd-head"><span class="pd-name" id="rd-name"></span><span class="pd-cat" id="rd-cat"></span></div>
       <div class="realm-body rd-text" id="rd-text"></div>
       <div class="rd-buy"><span class="rd-price">¥498<i>全国统一售价 · 包邮</i></span><button class="btn solid" id="rd-add" type="button">加入购物车</button></div>
+      <p class="rd-size-note">单圈 10mm · 腕围在下单时填，按你的腕围穿</p>
       <button class="art-close pd-close-btn pd-end rd-close-btn" type="button">回到七境 ↑</button>
     </div>
   </div>
@@ -2502,6 +2541,7 @@
 </div>
 
 <div class="toast" id="toast" role="status" style="z-index:400"></div>
+<div id="bf-toast" role="status"></div>
 
 <script>
   // ===== 轻提示（替代 alert） =====
@@ -2650,13 +2690,16 @@
   function metaRow(label, val) {
     return '<div class="meta-row" data-k="' + label + '"><span class="m-label">' + label + '</span><span class="m-val">' + segWrap(val) + '</span></div>';
   }
-  // ===== ：卡片珠径按键组 —— 点任一珠径即把该款该珠径加入购物车，并汇入「选物购香」路引第三步计价。 =====
+  // ===== 走查改版：卡片珠径键只选档（初始不预选，价格保持「¥188 起」；未选档点加购按 10mm 并落选中态），价格随档变；加购走独立的「加入购物车」键，
+  // 反馈用全站统一的加购提示条，不再点珠径即跳页（与货架的两步行为统一）。 =====
   function buyGroup(p) {
-    return '<div class="buy-group" role="group" aria-label="「' + p.name + '」选择珠径加入购物车">' +
+    return '<div class="buy-group" role="group" aria-label="「' + p.name + '」选择珠径">' +
       '<span class="buy-label" aria-hidden="true">珠径</span>' +
       ['8mm', '10mm', '12mm'].map(function (size) {
         return '<button class="buy-btn" type="button" data-size="' + size + '">' + size + '</button>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' +
+      '<p class="card-made-note" hidden>12mm 按单制作，下单后现做 · 约 <span class="bf-ph">【○ 天】</span>发</p>' +
+      '<button class="card-add" type="button">加入购物车</button>';
   }
   var plainGrid = document.getElementById('plain-grid');
   PLAIN.forEach(function (p) {
@@ -2668,13 +2711,32 @@
       '<div class="price-tag-row"><span class="card-price">¥188 <small>起</small></span><span class="cat-tag">' + p.cat + '</span></div>' +
       '<div class="meta">' + metaRow('香韵', p.mood) + metaRow('宜', p.scene) + metaRow('成分', p.ing) + '</div>' +
       buyGroup(p);
-    // 点珠径按键＝加购：阻止冒泡，不触发卡片的「点击打开详情」
+    // 珠径键只选档：阻止冒泡，不触发卡片的「点击打开详情」；价格随所选档更新
+    var priceEl = card.querySelector('.card-price');
     card.querySelectorAll('.buy-btn').forEach(function (b) {
       b.addEventListener('click', function (ev) {
         ev.stopPropagation();
-        bfAddPlain(p, parseInt(b.getAttribute('data-size'), 10));
-        bfOpen(3);
+        card.querySelectorAll('.buy-btn').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        var size = parseInt(b.getAttribute('data-size'), 10);
+        priceEl.innerHTML = '¥' + BF_PLAIN_PRICE[size];
+        card.querySelector('.card-made-note').hidden = size !== 12;
       });
+    });
+    card.querySelector('.card-add').addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var sel = card.querySelector('.buy-btn.on');
+      // 没选过档时按 10mm 加购，并把选中态与价格一并落到 10mm 上，卡面状态始终一致
+      if (!sel) {
+        sel = card.querySelector('.buy-btn[data-size="10mm"]');
+        if (sel) {
+          sel.classList.add('on');
+          priceEl.innerHTML = '¥' + BF_PLAIN_PRICE[10];
+        }
+      }
+      var size = sel ? parseInt(sel.getAttribute('data-size'), 10) : 10;
+      bfAddPlain(p, size);
+      bfToast('已加入购物车 · ' + p.name + ' ' + size + 'mm');
     });
     plainGrid.appendChild(card);
   });
@@ -2755,6 +2817,8 @@
     fillPlainDetail(p);
     openPlainName = p.name;
     lastPlainCard = card;
+    // 直达链接：详情打开时地址即这一款的分享链接（复制地址栏即可分享）
+    try { history.replaceState(null, '', '#p=' + encodeURIComponent(p.name)); } catch (e) {}
     // 打开全屏视图：记下主页滚动位置，锁住主页滚动，视图自身从顶开始
     pdReturnY = window.scrollY || window.pageYOffset || 0;
     plainDetail.hidden = false;
@@ -2766,6 +2830,7 @@
   function closePlain() {
     if (!openPlainName) { return; }
     openPlainName = null;
+    try { if ((location.hash || '').indexOf('#p=') === 0) { history.replaceState(null, '', location.pathname + location.search); } } catch (e) {}
     plainDetail.hidden = true;
     plainDetail.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -2805,6 +2870,14 @@
   });
   var REALM_ZUTU = { '玄岫': 'images/detail-yanxian-zutu.webp', '桂庭': 'images/detail-guiting-zutu.webp', '芳尘': 'images/detail-taoxian-zutu.webp', '月涧': 'images/detail-yuexian-zutu.webp', '幽帷': 'images/detail-shuxian-zutu.webp' };
   var REALM_HALL = { '玄岫': 'images/detail-yanxian-light.webp', '桂庭': 'images/detail-guiting-wide.webp', '芳尘': 'images/detail-taoxian-wide.webp', '月涧': 'images/detail-yuejian-wide.webp', '幽帷': 'images/detail-shuxian-wide.webp' };
+  // 氛围图 alt 按境各写各的（此前共用一条玄岫文案，是标注串了，图本身没放错）
+  var REALM_HALL_ALT = {
+    '玄岫': '玄岫氛围图：白色建筑空间里一束天光斜落，黑衣人影立在光中',
+    '桂庭': '桂庭氛围图：仰起头望见的枝叶与天光',
+    '芳尘': '芳尘氛围图：桃林里的侧背影，腕间一串',
+    '月涧': '月涧氛围图：俯身临水，面孔与倒影相对',
+    '幽帷': '幽帷氛围图：纱帘后的人影，蝶影轻停'
+  };
   var realmGrid = document.getElementById('realm-grid');
   REALMS.forEach(function (r) {
     var card = document.createElement('div');
@@ -2854,6 +2927,7 @@
     if (REALM_HALL[r.name]) {
       rdFigHall.style.display = '';
       rdImgHall.src = REALM_HALL[r.name];
+      rdImgHall.alt = REALM_HALL_ALT[r.name] || ('「' + r.immortal + '」氛围图');
     } else {
       rdFigHall.style.display = 'none';
       rdImgHall.removeAttribute('src');
@@ -2867,6 +2941,8 @@
     });
     openRealmName = r.name;
     lastRealmCard = card;
+    // 直达链接：详情打开时地址即这一款的分享链接
+    try { history.replaceState(null, '', '#r=' + encodeURIComponent(r.name)); } catch (e) {}
     if (card) { card.setAttribute('aria-expanded', 'true'); }
     // 打开全屏视图：记下主页滚动位置，锁住主页滚动，视图自身从顶开始
     rdReturnY = window.scrollY || window.pageYOffset || 0;
@@ -2878,6 +2954,7 @@
   function closeRealm() {
     if (!openRealmName) { return; }
     openRealmName = null;
+    try { if ((location.hash || '').indexOf('#r=') === 0) { history.replaceState(null, '', location.pathname + location.search); } } catch (e) {}
     realmDetail.classList.remove('open');
     realmDetail.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -3037,22 +3114,25 @@
       <div id="bf-cart"></div>
       <div id="bf-ring"></div>
       <div class="bf-total" id="bf-total"></div>
+      <div class="bf-assure"><p>全场包邮 · 提交订单后加客服微信、报订单号确认付款<br>发货：现货 <span class="bf-ph">【○ 天内发】</span> · 退换：<span class="bf-ph">【○○】</span></p></div>
       <div class="bf-navrow">
         <button class="btn bf-back" data-back="2" type="button">← 继续选品</button>
         <button class="btn solid" id="bf-to-form" type="button">填收货信息 →</button>
       </div>
     </section>
     <section class="bf-view" id="bf-v4" hidden>
+      <div class="bf-sumbar" id="bf-form-sum"></div>
       <form id="bf-form" novalidate>
-        <label class="bf-field"><span>姓名</span><input id="bf-f-name" type="text" autocomplete="name" placeholder="收件人姓名"></label>
-        <label class="bf-field"><span>电话</span><input id="bf-f-phone" type="tel" autocomplete="tel" placeholder="11 位手机号"></label>
-        <label class="bf-field"><span>邮箱</span><input id="bf-f-email" type="email" autocomplete="email" placeholder="常用邮箱"></label>
-        <label class="bf-field"><span>收货地址</span><textarea id="bf-f-addr" rows="3" autocomplete="street-address" placeholder="省 / 市 / 区＋详细地址"></textarea></label>
-        <label class="bf-field"><span>腕围</span><input id="bf-f-wrist" type="text" placeholder="如 15cm（贴手量一圈，按单现穿用）"></label>
+        <label class="bf-field"><span>姓名</span><input id="bf-f-name" type="text" autocomplete="name" placeholder="收件人姓名"><p class="bf-ferr" id="bf-e-name" hidden></p></label>
+        <label class="bf-field"><span>电话</span><input id="bf-f-phone" type="tel" autocomplete="tel" placeholder="11 位手机号"><p class="bf-ferr" id="bf-e-phone" hidden></p></label>
+        <label class="bf-field"><span>邮箱</span><input id="bf-f-email" type="email" autocomplete="email" placeholder="常用邮箱"><p class="bf-ferr" id="bf-e-email" hidden></p></label>
+        <label class="bf-field"><span>收货地址</span><textarea id="bf-f-addr" rows="3" autocomplete="street-address" placeholder="省 / 市 / 区＋详细地址"></textarea><p class="bf-ferr" id="bf-e-addr" hidden></p></label>
+        <label class="bf-field"><span>腕围</span><input id="bf-f-wrist" type="text" placeholder="如 15cm（贴手量一圈，按单现穿用）"><p class="bf-ferr" id="bf-e-wrist" hidden></p></label>
         <label class="bf-field"><span>备注</span><input id="bf-f-note" type="text" placeholder="可不填"></label>
         <p class="bf-p" id="bf-prefill-note" hidden>已按你存好的资料带入，有变化直接改。</p>
         <p class="bf-err" id="bf-err" hidden></p>
         <p class="bf-form-note">下单即成为香友：资料替你存好，下次免填；每月摇奖、新品优先。</p>
+        <div class="bf-assure"><p>全场包邮 · 提交订单后加客服微信、报订单号确认付款<br>发货：现货 <span class="bf-ph">【○ 天内发】</span> · 退换：<span class="bf-ph">【○○】</span></p></div>
         <div class="bf-navrow">
           <button class="btn bf-back" data-back="3" type="button">← 改订单</button>
           <button class="btn solid" type="submit">提交订单 →</button>
@@ -3403,9 +3483,11 @@
         var sel = cxBuyCard.querySelector('.cx-pill.on');
         var p2 = null;
         for (var j = 0; j < PLAIN.length; j++) { if (PLAIN[j].key === main.plainKey) { p2 = PLAIN[j]; break; } }
-        if (p2) { bfAddPlain(p2, sel ? parseInt(sel.getAttribute('data-size'), 10) : r.bead); }
-        cxCloseTest();
-        bfOpen(3);
+        if (p2) {
+          var addSize = sel ? parseInt(sel.getAttribute('data-size'), 10) : r.bead;
+          bfAddPlain(p2, addSize);
+          bfToast('已加入购物车 · ' + p2.name + ' ' + addSize + 'mm');
+        }
       });
     }
 
@@ -3509,6 +3591,17 @@
   var BF_PLAIN_PRICE = { 8: 188, 10: 228, 12: 268 };
   var BF_DESIGN_PRICE = 498;
   var BF_RING_PRICE = 49;
+  // 换购戒指定版配对（材质互不重复）：计价步按购物车里的素串写明配哪一枚
+  var BF_RING_PAIR = {
+    '黑龙涎': { ring: '蜜蜡宽版戒指', note: '蜜蜡温润，蜡质细腻，色如凝蜜' },
+    '白龙涎': { ring: '紫檀木宽面薄版戒指', note: '紫檀木质细密，色沉而稳' },
+    '山泉白茶': { ring: '碧玉宽版戒指', note: '碧玉青绿润泽' },
+    '西湖龙井': { ring: '翡翠素圈戒指', note: '翡翠半透，水头足，带天然色根' },
+    '梦灵香': { ring: '白玉飘绿宽版戒指', note: '白玉温润，带一抹飘绿' },
+    '木樨香': { ring: '红玛瑙戒指', note: '红玛瑙有天然纹带，色彩有变化' },
+    '玫瑰栖霞': { ring: '粉晶宽版戒指', note: '粉晶粉润通透' },
+    '帐中香': { ring: '墨玉细圆条戒指', note: '墨玉深墨油润' }
+  };
   var bfCart = [];
   var bfRingSeen = false;
   try {
@@ -3556,7 +3649,25 @@
     bfAdd({ id: 'design-' + name, kind: 'design', name: name, spec: sub || '设计款', price: BF_DESIGN_PRICE });
   }
 
+  // 全站统一加购反馈：同一条提示，点按直达计价——不再有的跳页、有的没动静
+  var bfToastTimer = null;
+  function bfToast(msg) {
+    var t = document.getElementById('bf-toast');
+    if (!t) { return; }
+    t.innerHTML = msg + '<span class="bf-toast-go">去结算 →</span>';
+    t.classList.add('show');
+    clearTimeout(bfToastTimer);
+    bfToastTimer = setTimeout(function () { t.classList.remove('show'); }, 3200);
+  }
+  document.getElementById('bf-toast').addEventListener('click', function () {
+    this.classList.remove('show');
+    bfOpen(3);
+  });
+
   function bfOpen(step) {
+    // 永远只留一层弹窗：购买路引打开前先收起详情／文章子页，免得关一层还有一层
+    if (typeof closeRealm === 'function' && typeof realmDetail !== 'undefined' && realmDetail && realmDetail.classList.contains('open')) { closeRealm(); }
+    if (typeof closePlain === 'function' && typeof plainDetail !== 'undefined' && plainDetail && !plainDetail.hidden) { closePlain(); }
     bfOverlay.classList.add('open');
     bfOverlay.setAttribute('aria-hidden', 'false');
     bfFab.style.display = 'none';
@@ -3586,9 +3697,16 @@
     if (n === 1) { bfRenderStep1(); }
     if (n === 2) { bfRenderShelf(); }
     if (n === 3) { bfRenderCart(); }
-    if (n === 4) { bfPrefillForm(); }
+    if (n === 4) { bfPrefillForm(); bfRenderFormSum(); }
     if (n === 6) { bfPrepLookup(); }
     bfScroll.scrollTop = 0;
+  }
+  // 结算表单顶部固定摘要：品名＋规格＋数量、合计与包邮，进表单先看清这一单
+  function bfRenderFormSum() {
+    var el = document.getElementById('bf-form-sum');
+    if (!el) { return; }
+    var lines = bfCart.map(function (it) { return it.name + '（' + it.spec + '）× ' + it.qty; }).join(' · ');
+    el.innerHTML = (lines || '购物车是空的') + '<span class="bf-sum-total">合计 <b>¥' + bfTotal() + '</b> · 全场包邮</span>';
   }
   function bfRenderStep1() {
     var note = document.getElementById('bf-cart-note');
@@ -3623,6 +3741,7 @@
       '<div class="bf-prod-buy"><span class="bf-pills">' + bfPills(selSize) + '</span>' +
       '<span class="bf-prod-price">¥' + BF_PLAIN_PRICE[selSize] + '</span>' +
       '<span class="bf-addzone"></span></div>' +
+      '<p class="bf-made-note"' + (selSize === 12 ? '' : ' hidden') + '>12mm 按单制作，下单后现做 · 约 <span class="bf-ph">【○ 天】</span>发</p>' +
       '</div></div>';
   }
   function bfDesignRow(name, sub, img) {
@@ -3676,9 +3795,10 @@
       if (box.hasAttribute('data-key')) {
         var p = bfPlainByKey(box.getAttribute('data-key'));
         var sel = box.querySelector('.bf-pill.on');
-        if (p) { bfAddPlain(p, sel ? parseInt(sel.getAttribute('data-size'), 10) : 10); }
+        if (p) { bfAddPlain(p, sel ? parseInt(sel.getAttribute('data-size'), 10) : 10); bfToast('已加入购物车 · ' + p.name); }
       } else {
         bfAddDesign(box.getAttribute('data-design'), '设计款');
+        bfToast('已加入购物车 · ' + box.getAttribute('data-design'));
       }
     } else {
       var zid = bfZoneId(box);
@@ -3711,6 +3831,11 @@
       zone.innerHTML = line
         ? '<span class="bf-qty"><button type="button" data-zminus aria-label="减少">−</button><b>' + line.qty + '</b><button type="button" data-zplus aria-label="增加">＋</button></span>'
         : '<button type="button" class="bf-add" data-zadd>加入购物车</button>';
+      var madeNote = box.querySelector('.bf-made-note');
+      if (madeNote) {
+        var selPill = box.querySelector('.bf-pill.on');
+        madeNote.hidden = !(selPill && selPill.getAttribute('data-size') === '12');
+      }
     });
   }
 
@@ -3747,11 +3872,20 @@
     var hasPlain = bfCart.some(function (it) { return it.kind === 'plain'; });
     var hasRing = bfCart.some(function (it) { return it.kind === 'ring'; });
     if (hasPlain && !hasRing && !bfRingSeen) {
-      ringBox.innerHTML = '<div class="bf-ring-prompt"><p>素串可 +¥49 换购一枚水晶小戒指，配着戴正好。</p>' +
+      var plainLines = bfCart.filter(function (it) { return it.kind === 'plain'; });
+      var pairHtml = plainLines.map(function (it) {
+        var rp = BF_RING_PAIR[it.name];
+        return rp ? '<p class="bf-ring-pair">配「' + it.name + '」的是 <b>' + rp.ring + '</b>——' + rp.note + '</p>' : '';
+      }).join('');
+      ringBox.innerHTML = '<div class="bf-ring-prompt"><p>素串可 +¥49 换购一枚戒指，配着戴正好。</p>' +
+        pairHtml +
+        '<div class="bf-ring-imgph">戒指实拍图 · 待补</div>' +
         '<span><button type="button" class="bf-ring-add">加一枚</button><button type="button" class="bf-ring-no">不用了</button></span></div>';
       ringBox.querySelector('.bf-ring-add').addEventListener('click', function () {
         bfRingSeen = true;
-        bfAdd({ id: 'ring', kind: 'ring', name: '水晶小戒指', spec: '换购 · 随素串', price: BF_RING_PRICE });
+        var firstPlain = plainLines[0];
+        var rp0 = firstPlain ? BF_RING_PAIR[firstPlain.name] : null;
+        bfAdd({ id: 'ring', kind: 'ring', name: rp0 ? rp0.ring : '水晶小戒指', spec: '换购 · 配「' + (firstPlain ? firstPlain.name : '素串') + '」', price: BF_RING_PRICE });
         bfRenderCart();
       });
       ringBox.querySelector('.bf-ring-no').addEventListener('click', function () {
@@ -3825,13 +3959,34 @@
     var wrist = document.getElementById('bf-f-wrist').value.trim();
     var note = document.getElementById('bf-f-note').value.trim();
     var err = document.getElementById('bf-err');
-    var msg = '';
-    if (!name) { msg = '请填收件人姓名。'; }
-    else if (!/^1\d{10}$/.test(phone)) { msg = '请填 11 位手机号——客服确认订单时要用。'; }
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg = '请填常用邮箱。'; }
-    else if (!addr) { msg = '请填收货地址。'; }
-    else if (!wrist) { msg = '请填腕围——串是按你的腕围现穿的。'; }
-    if (msg) { err.hidden = false; err.textContent = msg; return; }
+    // 校验一次报全：每条错贴到对应格子旁，不再跑表单底部逐条报
+    var errs = {};
+    if (!name) { errs.name = '请填收件人姓名。'; }
+    if (!/^1\d{10}$/.test(phone)) { errs.phone = '请填 11 位手机号——客服确认订单时要用。'; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errs.email = '请填常用邮箱。'; }
+    if (!addr) { errs.addr = '请填收货地址。'; }
+    if (!wrist) { errs.wrist = '请填腕围——串是按你的腕围现穿的。'; }
+    var firstBad = null;
+    [['name', 'bf-f-name'], ['phone', 'bf-f-phone'], ['email', 'bf-f-email'], ['addr', 'bf-f-addr'], ['wrist', 'bf-f-wrist']].forEach(function (pr) {
+      var eEl = document.getElementById('bf-e-' + pr[0]);
+      var fEl = document.getElementById(pr[1]);
+      if (!eEl || !fEl) { return; }
+      var lab = fEl.closest('.bf-field');
+      if (errs[pr[0]]) {
+        eEl.hidden = false;
+        eEl.textContent = errs[pr[0]];
+        if (lab) { lab.classList.add('err'); }
+        if (!firstBad) { firstBad = fEl; }
+      } else {
+        eEl.hidden = true;
+        if (lab) { lab.classList.remove('err'); }
+      }
+    });
+    if (firstBad) {
+      firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      firstBad.focus({ preventScroll: true });
+      return;
+    }
     err.hidden = true;
     var now = new Date();
     var pad = function (x) { return (x < 10 ? '0' : '') + x; };
@@ -3950,7 +4105,14 @@
   document.getElementById('rd-add').addEventListener('click', function () {
     if (!bfRealmNow) { return; }
     bfAddDesign(bfRealmNow.name + ' · ' + bfRealmNow.immortal, '设计款 · ' + bfRealmNow.scent + '｜' + bfRealmNow.crystal);
-    bfOpen(3);
+    bfToast('已加入购物车 · ' + bfRealmNow.name + ' · ' + bfRealmNow.immortal);
+  });
+  // 七境详情「复制链接」：复制当前带 #r= 的直达链接（打开直达这一款详情）
+  document.getElementById('rd-share').addEventListener('click', function () {
+    function ok() { showToast('链接已复制，发给朋友打开就是这一款'); }
+    function fail() { showToast('链接就在地址栏，复制即可分享'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(location.href).then(ok, fail); }
+    else { fail(); }
   });
 
   // ----- 香友（会员）：电话即会员号，一期不设密码；下单不用注册，注册只为存信息 -----
@@ -4037,6 +4199,27 @@
   document.getElementById('bf-q-btn').addEventListener('click', bfRenderLookup);
   document.getElementById('bf-q-back').addEventListener('click', function () { bfGo(1); });
   document.getElementById('bf-q-phone').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { bfRenderLookup(); } });
+  // 改格子时顺手收起该格的报错
+  document.getElementById('bf-form').addEventListener('input', function (ev) {
+    var lab = ev.target.closest('.bf-field');
+    if (!lab) { return; }
+    lab.classList.remove('err');
+    var eEl = lab.querySelector('.bf-ferr');
+    if (eEl) { eEl.hidden = true; }
+  });
+  // 每款直达链接：#p=品名（素串）／#r=境名（设计款），打开即直达该款详情
+  (function () {
+    var m = /#([pr])=([^&]+)/.exec(location.hash || '');
+    if (!m) { return; }
+    var nm = '';
+    try { nm = decodeURIComponent(m[2]); } catch (e) { return; }
+    if (m[1] === 'p') {
+      for (var i = 0; i < PLAIN.length; i++) { if (PLAIN[i].name === nm) { openPlain(PLAIN[i], plainCards[i]); break; } }
+    } else {
+      var rcards = realmGrid.querySelectorAll('.realm-card');
+      for (var j = 0; j < REALMS.length; j++) { if (REALMS[j].name === nm) { openRealm(REALMS[j], rcards[j]); break; } }
+    }
+  })();
   bfFabUpdate();
 
 </script>
