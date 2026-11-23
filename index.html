@@ -211,14 +211,16 @@
      同为 --mist、同为上下各一条细线收界，从相邻的答疑与仙日常之间分出来；
      文字、配图、排版一概不动，只换底色。 */
   .story { background: var(--mist); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .story-grid { display: grid; grid-template-columns: 1fr; gap: 34px; align-items: center; }
-  @media (min-width: 880px) { .story-grid { grid-template-columns: 5fr 6fr; gap: 60px; } }
+  .story-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; }
+  @media (min-width: 880px) { .story-grid { grid-template-columns: 5fr 6fr; gap: 60px; align-items: start; } }
   .story-fig img { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; border-radius: 4px; display: block; }
   .story-fig figcaption { font-size: 13.5px; color: var(--ink-soft); margin-top: 12px; letter-spacing: .08em; }
-  .story .slogan { font-size: clamp(21px, 2.8vw, 27px); font-weight: 500; letter-spacing: .12em; margin-bottom: 22px; line-height: 1.6; }
-  .story-text p { color: var(--ink); margin-bottom: 16px; font-size: 16px; }
-  .story-text p.lead { color: var(--ink); font-size: 16px; }
-  .story-points { display: flex; gap: 26px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .story .slogan { font-size: clamp(21px, 2.8vw, 27px); font-weight: 500; letter-spacing: .12em; margin: -4px 0 16px; line-height: 1.6; }
+  .story-text p { color: var(--ink); margin-bottom: 14px; font-size: 16px; line-height: 1.82; }
+  .story-text p:last-child { margin-bottom: 0; }
+  .story-text p.lead { color: var(--ink); font-size: 16px; font-weight: 400; }
+  .story-text strong { font-weight: 600; color: var(--brown-deep); }
+  .story-points { display: flex; gap: 26px; margin-top: clamp(24px, 3vw, 32px); padding-top: 18px; border-top: 1px solid var(--line); }
   .story-points > div { flex: 1 1 0; min-width: 0; }
   .story-points div .sp-t { font-size: 15px; font-weight: 500; letter-spacing: .1em; color: var(--brown-deep); }
   .story-points div .sp-d { font-size: 13.5px; color: var(--ink-soft); }
@@ -329,6 +331,11 @@
   .grid-plain .card[aria-expanded="true"] .card-arrow { transform: rotate(-90deg); }
   /* 详情里的组图：整幅呈现，略放宽 */
   .pd-fig.zutu { max-width: 540px; }
+  /* 组图米灰底衬试验（2026-11-23，先在月涧一款上试）：暖色卡纸式底衬，图片像素不动 */
+  .pd-fig.zutu.mat { background: #EFE7D8; padding: clamp(12px, 3.4vw, 22px); box-shadow: inset 0 0 0 1px var(--line); }
+  .pd-fig.zutu.mat img { box-shadow: 0 0 0 1px var(--line); }
+  #rd-fig.mat.joined { padding-bottom: 7px; box-shadow: inset 0 1px 0 var(--line), inset 1px 0 0 var(--line), inset -1px 0 0 var(--line); }
+  #rd-fig-hall.mat { margin-top: 0; padding-top: 7px; box-shadow: inset 0 -1px 0 var(--line), inset 1px 0 0 var(--line), inset -1px 0 0 var(--line); }
   /* 七境组图详情：与素串详情同一套版式 */
   /* ===== 七境详情 · 全屏覆盖层（与测香／选物购香同一套覆盖层语言） =====
      点任一境卡，详情以独立全屏视图打开：自带顶栏与独立滚动，主页在身后
@@ -493,6 +500,13 @@
     cursor: pointer; transition: background .25s, color .25s;
   }
   .card .card-add:hover { background: var(--brown-deep); color: var(--paper); }
+  /* 卡面加购区：加购后原地变步进器（与货架同逻辑），逛到哪都能改数量；减到 0 回到加购键 */
+  .card-addzone { display: block; }
+  .card-stepper { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; padding: 4px 5px; border: 1px solid var(--brown-soft); border-radius: 2px; }
+  .card-stepper button { width: 38px; height: 30px; flex: none; background: transparent; border: 0; border-radius: 2px; color: var(--brown-deep); font-size: 16px; cursor: pointer; font-family: inherit; }
+  .card-stepper button:active { background: rgba(179, 162, 132, 0.18); }
+  .card-stepper b { font-size: 13px; font-weight: 600; letter-spacing: .12em; color: var(--brown-deep); white-space: nowrap; }
+  .rd-buy .card-stepper { margin-top: 0; min-width: 172px; }
   .card .card-made-note { font-size: 11.5px; color: var(--muted); margin: 6px 0 0; letter-spacing: .04em; }
   /* 首屏价格锚点小字：头图不动，只在按钮行下方添一行 */
   .hero-prices { margin-top: 16px; font-size: 12px; letter-spacing: .18em; color: var(--muted); }
@@ -674,6 +688,10 @@
   .feature-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: clamp(26px,5vw,44px); }
   .feature-panel .panel-title { font-size: 18px; font-weight: 500; letter-spacing: .1em; margin-bottom: 12px; }
   .feature-panel p { color: var(--ink-soft); font-size: 14.5px; max-width: 640px; }
+  .blind-price-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .blind-price { font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif; font-size: 27px; color: var(--brown-deep); letter-spacing: .03em; }
+  .blind-price-note { font-size: 13px; color: var(--muted); letter-spacing: .05em; }
+  .blind-price-row .btn { margin-left: auto; }
   .steps { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
   @media (min-width: 720px) { .steps { grid-template-columns: repeat(3, 1fr); } }
   .step { border-top: 1px solid var(--brown-soft); padding: 14px 4px 0; }
@@ -936,6 +954,7 @@
   }
 
   /* ===== 线香 ===== */
+  #incense .card .price-tag-row { margin-top: auto; padding-top: 10px; }
   /* ：两款各加一张氛围头图，置于卡片头部、线描小图之上；图源本身即
      4:3，宽度与卡片内容宽对齐，桌面与手机都完整显示、不裁切主体；无边框装裱。 */
   .incense-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
@@ -1182,6 +1201,17 @@
   /* ===== ：素串详情回归干净 —— 诗行文案下方只留一行珠径纯文字，
      无按键组、无订单表单、无咨询入口；选购在主页卡片的珠径按键完成。 ===== */
   .pd-size-line { max-width: 600px; margin: 18px auto 0; padding: 0 4px; text-align: center; font-size: 12.5px; color: var(--muted); letter-spacing: .04em; line-height: 1.7; }
+  /* 素串详情购买行（2026-11-23 补）：珠径选档与卡片同款，价格左、加购区右；详情原有内容不动 */
+  .pd-buy { max-width: 600px; margin: 20px auto 0; padding: 0 4px; }
+  .pd-buy-group { display: flex; align-items: center; width: 100%; border-bottom: 2px solid var(--gold-matte); }
+  .pd-buy-label { flex: 0 0 auto; padding: 10px 0 9px; margin-right: 8px; color: var(--muted); font-size: 12px; letter-spacing: .18em; }
+  .pd-buy-btn { flex: 1 1 0; min-width: 0; padding: 10px 2px 9px; background: none; border: 0; font: inherit; cursor: pointer; color: var(--brown-deep); font-size: 14px; white-space: nowrap; }
+  .pd-buy-btn.on { background: rgba(176, 148, 104, .16); font-weight: 600; }
+  .pd-buy .card-made-note { margin: 6px 0 0; }
+  .pd-buy-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; }
+  .pd-buy-row .card-addzone { flex: 0 1 auto; min-width: 176px; }
+  .pd-buy-row .card-add, .pd-buy-row .card-stepper { margin-top: 0; }
+  .pd-buy-row .card-add { padding-left: 20px; padding-right: 20px; }
   @media (max-width: 640px) {
     .pd-poem { font-size: 14.5px; }
     .pd-line { letter-spacing: .03em; }
@@ -1265,17 +1295,17 @@
   /* 私订咨询卡（通道 · 贰）：与页脚同一块深褐色（--footer-bg），紧凑小卡，
      只一行标示＋一行双行动，不加任何段落——客服咨询开企业微信二维码弹窗
      直达客服，邮箱咨询点按复制邮箱（与页脚同一行为）。全节只此一个咨询入口。 */
-  .bc-consult { background: var(--footer-bg); border: 1px solid var(--footer-bg); color: #F7F2E9; justify-content: center; }
-  .bc-consult .bc-tag { color: rgba(247,242,233,0.62); }
+  .bc-consult { background: rgba(179, 162, 132, 0.15); border: 1px solid transparent; color: var(--ink); justify-content: center; }
+  .bc-consult .bc-tag { color: var(--brown); }
   .bc-consult-row { display: flex; gap: 10px; margin-top: 6px; }
   .bc-consult-row button {
     flex: 1 1 0; min-width: 0; min-height: 44px; padding: 9px 0;
-    background: transparent; border: 1px solid rgba(247,242,233,0.42); border-radius: 2px;
-    color: #F7F2E9; font-family: inherit; font-size: 13.5px; letter-spacing: .14em; cursor: pointer;
+    background: transparent; border: 1px solid var(--brown-soft); border-radius: 2px;
+    color: var(--brown-deep); font-family: inherit; font-size: 13.5px; letter-spacing: .14em; cursor: pointer;
     transition: background .25s, border-color .25s;
   }
-  .bc-consult-row button:hover { border-color: rgba(247,242,233,0.75); }
-  .bc-consult-row button:active { background: rgba(247,242,233,0.14); }
+  .bc-consult-row button:hover { border-color: var(--brown); }
+  .bc-consult-row button:active { background: rgba(179, 162, 132, 0.18); }
 
   /* ===== 选物购香 · 购买路引（一期） ===== */
   .buy-ic { width: 15px; height: 15px; flex: none; }
@@ -1715,7 +1745,7 @@
       <button class="btn solid" id="hero-buy" type="button"><svg class="buy-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 11.2a1.6 1.6 0 0 1-1.6 1.5H7.9a1.6 1.6 0 0 1-1.6-1.5L5.2 8z"/><path d="M8.6 10.2V6.7a3.4 3.4 0 0 1 6.8 0v3.5"/></svg>选物购香</button>
       <a class="btn" href="#series">看设计款 · 七境</a>
     </div>
-    <p class="hero-prices">素串 ¥188 起 · 设计款 ¥498 · 全场包邮</p>
+    <p class="hero-prices">素串 ¥188 起 · 设计款 ¥498 · 盲盒 ¥398 · 全场包邮</p>
   </div>
 </header>
 
@@ -1747,26 +1777,27 @@
 <!-- ===== 品牌故事 ===== -->
 <section class="story" id="story">
   <div class="wrap">
+    <div class="eyebrow">品牌故事</div>
     <div class="story-grid">
       <figure class="story-fig">
         <img src="images/model-story-moonnight.webp" alt="暮色里，品牌模特倚着岩石，身旁一块月光石，腕间一串白水晶与合香珠">
         <figcaption>月下有石，腕间有香</figcaption>
       </figure>
       <div>
-        <div class="eyebrow">品牌故事</div>
         <div class="slogan">给喧嚣生活，留一抹东方清静</div>
         <div class="story-text">
-          <p class="lead">我们是根植于东方美学的现代首饰品牌，把古老的香道文化，转译为符合当代审美的腕间饰物。它要能进得了日常的衣橱 —— 衬衫、针织、西装都压得住；东方的韵味不靠纹样堆砌，藏在气息、材质<span class="nobr">与分寸里，近看才见。</span></p>
-          <p>品牌的初心，源于一次与古法合香的相遇。我们想：如果把合香凝练出的草本气息，与天然晶石的色泽纹理合在一起，做成一件日常腕间的轻巧首饰，会是怎样？于是，便有了这些腕间清仙。</p>
-          <p>我们不制造焦虑，只提供一点触手可及的东方气息。希望你在通勤路上、工位间隙低头时，闻到一缕淡淡的香韵，触到晶石的微凉 —— 这串小东西<span class="nobr">陪着你，慢慢松弛下来。</span></p>
-        </div>
-        <div class="story-points">
-          <div><div class="sp-t">古法为底</div><div class="sp-d"><span>传统合香方</span><span class="sp-dot"> · </span><span>手工成珠</span></div></div>
-          <div><div class="sp-t">当代为形</div><div class="sp-d"><span>轻巧腕饰</span><span class="sp-dot"> · </span><span>日常可戴</span></div></div>
-          <div><div class="sp-t">清静为意</div><div class="sp-d"><span>不喧哗</span><span class="sp-dot"> · </span><span>只陪伴</span></div></div>
+          <p class="lead">我们是一个根植于东方美学的独立香饰品牌。将古老的香道，化作当代的腕间清雅。它不挑衣橱——衬衫的利落、针织的温婉、西装的硬朗，它都能妥帖相融。</p>
+          <p><strong>东方的底蕴，从不在繁复的堆砌。</strong>它藏在草木的气息、晶石的肌理，与设计的留白分寸里。</p>
+          <p>品牌的起念，源于一场草木与晶石的久别重逢。如果把古法合香凝练出的草本之气，与天然晶石的清透之色，合二为一，会是怎样？于是，便有了这腕间的仙。<strong>香为无形之气，石为有形之体。一半温润，一半微凉。</strong></p>
+          <p>我们无意制造焦虑，只想提供一份触手可及的东方气韵。希望你在通勤的拥挤里，在工位的繁杂中，偶尔低头，闻到一缕暗香，触到一分清明……这一串，陪你慢慢松弛下来。</p>
         </div>
       </div>
     </div>
+    <div class="story-points">
+          <div><div class="sp-t">古法为底</div><div class="sp-d"><span>传统合香</span><span class="sp-dot">，</span><span>手工成珠</span></div></div>
+          <div><div class="sp-t">当代为形</div><div class="sp-d"><span>轻巧腕饰</span><span class="sp-dot">，</span><span>日常可戴</span></div></div>
+          <div><div class="sp-t">清静为意</div><div class="sp-d"><span>不喧哗</span><span class="sp-dot">，</span><span>只陪伴</span></div></div>
+  </div>
   </div>
 </section>
 
@@ -1899,6 +1930,8 @@
           <div class="meta-row"><span class="m-label">宜</span><span class="m-val"><span class="nw">晨间 ·</span><span class="nw"> 书房 ·</span><span class="nw"> 案头独处</span></span></div>
           <div class="meta-row"><span class="m-label">成分</span><span class="m-val"><span class="nw">咖啡豆 ·</span><span class="nw"> 檀香 ·</span><span class="nw"> 沉香</span></span></div>
         </div>
+        <div class="price-tag-row"><span class="card-price">¥68</span><span class="cat-tag">线香 · 10g/盒</span></div>
+        <span class="card-addzone" data-incense-zone="浓情咖啡香"></span>
       </div>
       <div class="card">
         <div class="incense-photo"><img src="images/incense-rose-tea.webp" alt="玫瑰红茶氛围图：深红玫瑰与红茶叶相伴，身后漾开一片暖红色的光晕" loading="lazy"></div>
@@ -1908,6 +1941,8 @@
           <div class="meta-row"><span class="m-label">宜</span><span class="m-val"><span class="nw">午后 ·</span><span class="nw"> 茶席 ·</span><span class="nw"> 独处</span></span></div>
           <div class="meta-row"><span class="m-label">成分</span><span class="m-val"><span class="nw">红玫瑰、</span><span class="nw">武夷红茶、</span><span class="nw">檀香、</span><span class="nw">粘粉</span></span></div>
         </div>
+        <div class="price-tag-row"><span class="card-price">¥68</span><span class="cat-tag">线香 · 10g/盒</span></div>
+        <span class="card-addzone" data-incense-zone="玫瑰红茶"></span>
       </div>
       <div class="card">
         <div class="incense-photo"><img src="images/incense-pomelo.webp" alt="柚见龙井春氛围图：柚子瓣与龙井嫩芽相伴，身后漾开一片春绿色的光晕" loading="lazy"></div>
@@ -1917,6 +1952,8 @@
           <div class="meta-row"><span class="m-label">宜</span><span class="m-val"><span class="nw">晨间 ·</span><span class="nw"> 书房 ·</span><span class="nw"> 日常</span></span></div>
           <div class="meta-row"><span class="m-label">成分</span><span class="m-val"><span class="nw">柚子叶、</span><span class="nw">柚子皮、</span><span class="nw">龙井绿茶、</span><span class="nw">沉香、</span><span class="nw">丁香、</span><span class="nw">白芷、</span><span class="nw">粘粉</span></span></div>
         </div>
+        <div class="price-tag-row"><span class="card-price">¥68</span><span class="cat-tag">线香 · 10g/盒</span></div>
+        <span class="card-addzone" data-incense-zone="柚见龙井春"></span>
       </div>
       <div class="card">
         <div class="incense-photo"><img src="images/incense-pear.webp" alt="鹅梨王氛围图：带水珠的雪梨近景，身后漾开一片暖金青色的光晕" loading="lazy"></div>
@@ -1926,6 +1963,8 @@
           <div class="meta-row"><span class="m-label">宜</span><span class="m-val"><span class="nw">夜晚 ·</span><span class="nw"> 书房 ·</span><span class="nw"> 独处</span></span></div>
           <div class="meta-row"><span class="m-label">成分</span><span class="m-val"><span class="nw">榅桲、</span><span class="nw">沉香、</span><span class="nw">檀香、</span><span class="nw">龙脑、</span><span class="nw">苏合、</span><span class="nw">甘草、</span><span class="nw">粘粉</span></span></div>
         </div>
+        <div class="price-tag-row"><span class="card-price">¥68</span><span class="cat-tag">线香 · 10g/盒</span></div>
+        <span class="card-addzone" data-incense-zone="鹅梨王"></span>
       </div>
     </div>
     <p class="incense-more">持续上新，敬请期待</p>
@@ -1952,6 +1991,11 @@
         <div class="step"><div class="st-num">第一步</div><h4>先做测香</h4><p>十六道小题，测出你的本命香，<span class="nobr">也问清你想避开什么。</span></p></div>
         <div class="step"><div class="st-num">第二步</div><h4>留一张香签</h4><p>测完得一张香签，本命香与避雷项都记在签上。</p></div>
         <div class="step"><div class="st-num">第三步</div><h4>拆一串未知</h4><p>避开你不喜欢的，其余随机现串，拆盒才见。</p></div>
+      </div>
+      <div class="blind-price-row">
+        <span class="blind-price">¥398</span>
+        <span class="blind-price-note">一盒一串 · 下单后现串，腕围在下单时填 · 全场包邮</span>
+        <button class="btn" type="button" id="bb-buy">直接下单</button>
       </div>
       <div class="cx-strip">
         <p>测完落一张香签，盲盒只取签上的避雷项 —— 你想避开的，绝不放进去。</p>
@@ -2465,6 +2509,16 @@
       </div>
       <div class="pd-poem" id="pd-poem"></div>
       <p class="pd-size-line">珠径 8 · 10 · 12mm 可选 — 12mm 按单制作，下单后现做 · 男士亦可佩戴</p>
+      <div class="pd-buy">
+        <div class="pd-buy-group" role="group" aria-label="选择珠径">
+          <span class="pd-buy-label" aria-hidden="true">珠径</span>
+          <button class="pd-buy-btn" type="button" data-pdsize="8">8mm</button>
+          <button class="pd-buy-btn" type="button" data-pdsize="10">10mm</button>
+          <button class="pd-buy-btn" type="button" data-pdsize="12">12mm</button>
+        </div>
+        <p class="card-made-note" id="pd-made-note" hidden>12mm 按单制作，下单后现做 · 约一周发</p>
+        <div class="pd-buy-row"><span class="card-price" id="pd-price">¥188 <small>起</small></span><span class="card-addzone" id="pd-addzone"></span></div>
+      </div>
       <button class="art-close pd-close-btn pd-end" type="button">回到素串 ↑</button>
     </div>
   </div>
@@ -2483,8 +2537,8 @@
       <figure class="pd-fig zutu" id="rd-fig-hall" style="display:none"><img id="rd-img-hall" alt="七境氛围图" width="1000" height="1333" loading="lazy"></figure>
       <div class="pd-head"><span class="pd-name" id="rd-name"></span><span class="pd-cat" id="rd-cat"></span></div>
       <div class="realm-body rd-text" id="rd-text"></div>
-      <div class="rd-buy"><span class="rd-price">¥498<i>全国统一售价 · 包邮</i></span><button class="btn solid" id="rd-add" type="button">加入购物车</button></div>
-      <p class="rd-size-note">单圈 10mm · 腕围在下单时填，按你的腕围穿</p>
+      <div class="rd-buy"><span class="rd-price">¥498<i>全国统一售价 · 包邮</i></span><span id="rd-addzone"></span></div>
+      <p class="rd-size-note">珠径 10mm</p>
       <button class="art-close pd-close-btn pd-end rd-close-btn" type="button">回到七境 ↑</button>
     </div>
   </div>
@@ -2706,8 +2760,9 @@
         return '<button class="buy-btn" type="button" data-size="' + size + '">' + size + '</button>';
       }).join('') + '</div>' +
       '<p class="card-made-note" hidden>12mm 按单制作，下单后现做 · 约一周发</p>' +
-      '<button class="card-add" type="button">加入购物车</button>';
+      '<span class="card-addzone"></span>';
   }
+  var bfCardSyncs = [];
   var plainGrid = document.getElementById('plain-grid');
   PLAIN.forEach(function (p) {
     var card = document.createElement('div');
@@ -2728,23 +2783,49 @@
         var size = parseInt(b.getAttribute('data-size'), 10);
         priceEl.innerHTML = '¥' + BF_PLAIN_PRICE[size];
         card.querySelector('.card-made-note').hidden = size !== 12;
+        syncZone();
       });
     });
-    card.querySelector('.card-add').addEventListener('click', function (ev) {
+    // 卡面加购区：未加购是整宽加购键，加购后原地变步进器可改数量；数量跟所选珠径那一行走
+    var addZone = card.querySelector('.card-addzone');
+    function syncZone() {
+      var cartNow = (typeof bfCart !== 'undefined' && bfCart) || [];
+      var sel0 = card.querySelector('.buy-btn.on');
+      var zid = 'plain-' + p.key + '-' + (sel0 ? parseInt(sel0.getAttribute('data-size'), 10) : 10);
+      var line = null;
+      for (var i = 0; i < cartNow.length; i++) { if (cartNow[i].id === zid) { line = cartNow[i]; break; } }
+      addZone.innerHTML = line
+        ? '<span class="card-stepper"><button type="button" data-pz="-1" aria-label="减少">−</button><b>已加入 · ' + line.qty + '</b><button type="button" data-pz="1" aria-label="增加">＋</button></span>'
+        : '<button class="card-add" type="button">加入购物车</button>';
+    }
+    addZone.addEventListener('click', function (ev) {
       ev.stopPropagation();
       var sel = card.querySelector('.buy-btn.on');
-      // 没选过档时按 10mm 加购，并把选中态与价格一并落到 10mm 上，卡面状态始终一致
+      // 没选过档时按 10mm 处理，并把选中态与价格一并落到 10mm 上，卡面状态始终一致
       if (!sel) {
         sel = card.querySelector('.buy-btn[data-size="10mm"]');
-        if (sel) {
-          sel.classList.add('on');
-          priceEl.innerHTML = '¥' + BF_PLAIN_PRICE[10];
-        }
+        if (sel) { sel.classList.add('on'); priceEl.innerHTML = '¥' + BF_PLAIN_PRICE[10]; }
       }
       var size = sel ? parseInt(sel.getAttribute('data-size'), 10) : 10;
-      bfAddPlain(p, size);
-      bfToast('已加入购物车 · ' + p.name + ' ' + size + 'mm');
+      var zb = ev.target.closest('[data-pz]');
+      if (zb) {
+        var zid = 'plain-' + p.key + '-' + size;
+        for (var i = 0; i < bfCart.length; i++) {
+          if (bfCart[i].id === zid) {
+            bfCart[i].qty += parseInt(zb.getAttribute('data-pz'), 10);
+            if (bfCart[i].qty <= 0) { bfCart.splice(i, 1); }
+            break;
+          }
+        }
+        bfSave();
+      } else if (ev.target.closest('.card-add')) {
+        bfAddPlain(p, size);
+        bfToast('已加入购物车 · ' + p.name + ' ' + size + 'mm');
+      }
+      syncZone();
     });
+    bfCardSyncs.push(syncZone);
+    syncZone();
     plainGrid.appendChild(card);
   });
 
@@ -2817,7 +2898,70 @@
       }).join('') + '</p>';
     }).join('');
     plainDetail.setAttribute('aria-label', p.name + ' · 上手图与文案');
+    pdNow = p;
+    document.querySelectorAll('.pd-buy-btn').forEach(function (x) { x.classList.remove('on'); });
+    if (pdPrice) { pdPrice.innerHTML = '¥188 <small>起</small>'; }
+    if (pdMadeNote) { pdMadeNote.hidden = true; }
+    bfSyncPlainBuy();
   }
+  // ===== 素串详情购买行逻辑：选档、加购、步进与主页卡片一致；数量随购物车同步 =====
+  var pdNow = null;
+  var pdPrice = document.getElementById('pd-price');
+  var pdMadeNote = document.getElementById('pd-made-note');
+  var pdZone = document.getElementById('pd-addzone');
+  function pdSelSize() {
+    var on = document.querySelector('.pd-buy-btn.on');
+    return on ? parseInt(on.getAttribute('data-pdsize'), 10) : null;
+  }
+  function bfSyncPlainBuy() {
+    if (!pdZone || !pdNow) { return; }
+    var cartNow = (typeof bfCart !== 'undefined' && bfCart) || [];
+    var zid = 'plain-' + pdNow.key + '-' + (pdSelSize() || 10);
+    var line = null;
+    for (var i = 0; i < cartNow.length; i++) { if (cartNow[i].id === zid) { line = cartNow[i]; break; } }
+    pdZone.innerHTML = line
+      ? '<span class="card-stepper"><button type="button" data-pdz="-1" aria-label="减少">−</button><b>已加入 · ' + line.qty + '</b><button type="button" data-pdz="1" aria-label="增加">＋</button></span>'
+      : '<button class="card-add" type="button">加入购物车</button>';
+  }
+  document.querySelectorAll('.pd-buy-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.pd-buy-btn').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var size = parseInt(b.getAttribute('data-pdsize'), 10);
+      pdPrice.innerHTML = '¥' + BF_PLAIN_PRICE[size];
+      pdMadeNote.hidden = size !== 12;
+      bfSyncPlainBuy();
+    });
+  });
+  if (pdZone) {
+    pdZone.addEventListener('click', function (ev) {
+      if (!pdNow) { return; }
+      var size = pdSelSize();
+      if (!size) {
+        size = 10;
+        document.querySelectorAll('.pd-buy-btn').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-pdsize') === '10'); });
+        pdPrice.innerHTML = '¥' + BF_PLAIN_PRICE[10];
+        pdMadeNote.hidden = true;
+      }
+      var zb = ev.target.closest('[data-pdz]');
+      if (zb) {
+        var zid = 'plain-' + pdNow.key + '-' + size;
+        for (var i = 0; i < bfCart.length; i++) {
+          if (bfCart[i].id === zid) {
+            bfCart[i].qty += parseInt(zb.getAttribute('data-pdz'), 10);
+            if (bfCart[i].qty <= 0) { bfCart.splice(i, 1); }
+            break;
+          }
+        }
+        bfSave();
+      } else if (ev.target.closest('.card-add')) {
+        bfAddPlain(pdNow, size);
+        bfToast('已加入购物车 · ' + pdNow.name + ' ' + size + 'mm');
+      }
+      bfSyncPlainBuy();
+    });
+  }
+  bfCardSyncs.push(bfSyncPlainBuy);
   var pdScroll = document.getElementById('pd-scroll');
   var pdReturnY = 0;
   function openPlain(p, card) {
@@ -2875,12 +3019,12 @@
     if (cxEl && cxEl.classList.contains('open')) { return; }
     closePlain();
   });
-  var REALM_ZUTU = { '玄岫': 'images/detail-yanxian-zutu.webp', '桂庭': 'images/detail-guiting-zutu.webp', '芳尘': 'images/detail-taoxian-zutu.webp', '月涧': 'images/detail-yuexian-zutu.webp', '幽帷': 'images/detail-shuxian-zutu.webp' };
-  var REALM_HALL = { '玄岫': 'images/detail-yanxian-light.webp', '桂庭': 'images/detail-guiting-wide.webp', '芳尘': 'images/detail-taoxian-wide.webp', '月涧': 'images/detail-yuejian-wide.webp', '幽帷': 'images/detail-shuxian-wide.webp' };
+  var REALM_ZUTU = { '玄岫': 'images/detail-yanxian-zutu-v2.webp', '桂庭': 'images/detail-guiting-zutu-v2.webp', '芳尘': 'images/detail-taoxian-zutu-v2.webp', '月涧': 'images/detail-yuexian-zutu-v2.webp', '幽帷': 'images/detail-shuxian-zutu-v2.webp' };
+  var REALM_HALL = { '玄岫': 'images/detail-yanxian-light.webp', '桂庭': 'images/detail-guiting-wide-v5.webp', '芳尘': 'images/detail-taoxian-wide.webp', '月涧': 'images/detail-yuejian-wide.webp', '幽帷': 'images/detail-shuxian-wide.webp' };
   // 氛围图 alt 按境各写各的（此前共用一条玄岫文案，是标注串了，图本身没放错）
   var REALM_HALL_ALT = {
     '玄岫': '玄岫氛围图：白色建筑空间里一束天光斜落，黑衣人影立在光中',
-    '桂庭': '桂庭氛围图：仰起头望见的枝叶与天光',
+    '桂庭': '桂庭氛围图：长发被风扬起，模特伸手向光',
     '芳尘': '芳尘氛围图：桃林里的侧背影，腕间一串',
     '月涧': '月涧氛围图：俯身临水，面孔与倒影相对',
     '幽帷': '幽帷氛围图：纱帘后的人影，蝶影轻停'
@@ -2923,6 +3067,9 @@
   function openRealm(r, card) {
     rdName.innerHTML = r.name + '<span class="name-sep" aria-hidden="true"></span><span class="name-immortal">' + r.immortal + '</span>';
     rdCat.textContent = '设计款 · 七境';
+    rdFig.classList.toggle('mat', !!REALM_ZUTU[r.name]);
+    document.getElementById('rd-fig-hall').classList.toggle('mat', !!REALM_HALL[r.name]);
+    rdFig.classList.toggle('joined', !!REALM_ZUTU[r.name] && !!REALM_HALL[r.name]);
     if (REALM_ZUTU[r.name]) {
       rdFig.style.display = '';
       rdImg.src = REALM_ZUTU[r.name];
@@ -3121,7 +3268,7 @@
       <div id="bf-cart"></div>
       <div id="bf-ring"></div>
       <div class="bf-total" id="bf-total"></div>
-      <div class="bf-assure"><p>全场包邮 · 提交订单后加客服微信、报订单号确认付款<br>发货：现货 <span class="bf-ph">【○ 天内发】</span> · 退换：<span class="bf-ph">【○○】</span></p></div>
+      <div class="bf-assure"><p>全场包邮 · 提交订单后加客服微信、报订单号确认付款<br>发货：现货 3 天内发 · 退换：签收后 48 小时鉴赏期，未佩戴、保持原样可退换；质量问题免费修换，不受此限</p></div>
       <div class="bf-navrow">
         <button class="btn bf-back" data-back="2" type="button">← 继续选品</button>
         <button class="btn solid" id="bf-to-form" type="button">填收货信息 →</button>
@@ -3132,14 +3279,14 @@
       <form id="bf-form" novalidate>
         <label class="bf-field"><span>姓名</span><input id="bf-f-name" type="text" autocomplete="name" placeholder="收件人姓名"><p class="bf-ferr" id="bf-e-name" hidden></p></label>
         <label class="bf-field"><span>电话</span><input id="bf-f-phone" type="tel" autocomplete="tel" placeholder="11 位手机号"><p class="bf-ferr" id="bf-e-phone" hidden></p></label>
-        <label class="bf-field"><span>邮箱</span><input id="bf-f-email" type="email" autocomplete="email" placeholder="常用邮箱"><p class="bf-ferr" id="bf-e-email" hidden></p></label>
+        <label class="bf-field"><span>邮箱（选填）</span><input id="bf-f-email" type="email" autocomplete="email" placeholder="常用邮箱，可不填"><p class="bf-ferr" id="bf-e-email" hidden></p></label>
         <label class="bf-field"><span>收货地址</span><textarea id="bf-f-addr" rows="3" autocomplete="street-address" placeholder="省 / 市 / 区＋详细地址"></textarea><p class="bf-ferr" id="bf-e-addr" hidden></p></label>
-        <label class="bf-field"><span>腕围</span><input id="bf-f-wrist" type="text" placeholder="如 15cm（贴手量一圈，按单现穿用）"><p class="bf-ferr" id="bf-e-wrist" hidden></p></label>
+        <label class="bf-field"><span id="bf-wrist-lab">腕围</span><input id="bf-f-wrist" type="text" placeholder="如 15cm（贴手量一圈，按单现穿用）"><p class="bf-ferr" id="bf-e-wrist" hidden></p></label>
         <label class="bf-field"><span>备注</span><input id="bf-f-note" type="text" placeholder="可不填"></label>
         <p class="bf-p" id="bf-prefill-note" hidden>已按你存好的资料带入，有变化直接改。</p>
         <p class="bf-err" id="bf-err" hidden></p>
         <p class="bf-form-note">下单即成为香友：资料替你存好，下次免填；每月摇奖、新品优先。</p>
-        <div class="bf-assure"><p>全场包邮 · 提交订单后加客服微信、报订单号确认付款<br>发货：现货 <span class="bf-ph">【○ 天内发】</span> · 退换：<span class="bf-ph">【○○】</span></p></div>
+        <div class="bf-assure"><p>全场包邮 · 提交订单后加客服微信、报订单号确认付款<br>发货：现货 3 天内发 · 退换：签收后 48 小时鉴赏期，未佩戴、保持原样可退换；质量问题免费修换，不受此限</p></div>
         <div class="bf-navrow">
           <button class="btn bf-back" data-back="3" type="button">← 改订单</button>
           <button class="btn solid" type="submit">提交订单 →</button>
@@ -3594,9 +3741,17 @@
 
   // ===== 选物购香 · 一键购买路引（一期·客人主通道） =====
   // 价格口径（定版）：素串按珠径三档 8mm 188 / 10mm 228 / 12mm 268，香方不分价；
-  // 设计款 498；换购戒指 49；全场包邮，总价一步到位。
+  // 设计款 498；心愿盲盒 398；换购戒指 49（已下线）；全场包邮，总价一步到位。
   var BF_PLAIN_PRICE = { 8: 188, 10: 228, 12: 268 };
   var BF_DESIGN_PRICE = 498;
+  var BF_BLIND_PRICE = 398;
+  var BF_INCENSE_PRICE = 68; // 线香零售价（2026-11-21 定版：每盒 10g，四款同价）
+  var BF_INCENSE = [
+    { name: '浓情咖啡香', img: 'images/incense-coffee.webp', sub: '咖啡醇香起头，木气收尾 · 10g/盒' },
+    { name: '玫瑰红茶', img: 'images/incense-rose-tea.webp', sub: '玫瑰暖香先行，红茶醇润 · 10g/盒' },
+    { name: '柚见龙井春', img: 'images/incense-pomelo.webp', sub: '柚香清亮扑面，龙井明净 · 10g/盒' },
+    { name: '鹅梨王', img: 'images/incense-pear.webp', sub: '梨香清甜，沉檀温厚 · 10g/盒' }
+  ]; // 心愿盲盒（2026-11-23 Scarlett 定：比设计款低一档）
   var BF_RING_PRICE = 49;
   // 换购戒指定版配对（材质互不重复）：计价步按购物车里的素串写明配哪一枚
   var BF_RING_PAIR = {
@@ -3609,11 +3764,13 @@
     '玫瑰栖霞': { ring: '粉晶宽版戒指', note: '粉晶粉润通透' },
     '帐中香': { ring: '墨玉细圆条戒指', note: '墨玉深墨油润' }
   };
+  var BF_RING_ON = false; // 2026-11-23 Scarlett 定：戒指换购先不上，实拍齐了再开
   var bfCart = [];
   var bfRingSeen = false;
   try {
     var bfSaved = JSON.parse(localStorage.getItem('xian_cart_v1') || 'null');
     if (bfSaved && bfSaved.items) { bfCart = bfSaved.items; bfRingSeen = !!bfSaved.ringSeen; }
+    if (!BF_RING_ON) { bfCart = bfCart.filter(function (it) { return it.kind !== 'ring'; }); }
   } catch (e) {}
   // 代理归属参数：一期只记录（?agent=码，首次写入本地），不启用子站；订单提交时带上归属码。
   (function () {
@@ -3632,6 +3789,13 @@
   function bfSave() {
     try { localStorage.setItem('xian_cart_v1', JSON.stringify({ items: bfCart, ringSeen: bfRingSeen })); } catch (e) {}
     bfFabUpdate();
+    if (typeof bfSyncCardZones === 'function') { bfSyncCardZones(); }
+  }
+  // 购物车一变，卡面与详情的加购区同步刷新（步进器数量跟购物车走）
+  function bfSyncCardZones() {
+    try { if (typeof bfCardSyncs !== 'undefined' && bfCardSyncs) { bfCardSyncs.forEach(function (fn) { fn(); }); } } catch (e) {}
+    if (typeof bfSyncIncenseZones === 'function') { bfSyncIncenseZones(); }
+    if (typeof bfSyncRealmBuy === 'function') { bfSyncRealmBuy(); }
   }
   function bfCount() { return bfCart.reduce(function (s, it) { return s + it.qty; }, 0); }
   function bfTotal() { return bfCart.reduce(function (s, it) { return s + it.price * it.qty; }, 0); }
@@ -3654,6 +3818,9 @@
   }
   function bfAddDesign(name, sub) {
     bfAdd({ id: 'design-' + name, kind: 'design', name: name, spec: sub || '设计款', price: BF_DESIGN_PRICE });
+  }
+  function bfAddIncense(name) {
+    bfAdd({ id: 'incense-' + name, kind: 'incense', name: name, spec: '线香 · 10g/盒', price: BF_INCENSE_PRICE });
   }
 
   // 全站统一加购反馈：同一条提示，点按直达计价——不再有的跳页、有的没动静
@@ -3739,6 +3906,26 @@
       return '<button type="button" class="bf-pill' + (s === selSize ? ' on' : '') + '" data-size="' + s + '">' + s + 'mm</button>';
     }).join('');
   }
+  function bfBlindRow() {
+    return '<div class="bf-prod" data-design="心愿盲盒">' +
+      '<div class="bf-prod-img bf-prod-noimg">仙</div>' +
+      '<div class="bf-prod-main">' +
+      '<div class="bf-prod-name">心愿盲盒</div>' +
+      '<p class="bf-prod-sub">随机现串 · 先测香避雷，拆盒才见</p>' +
+      '<div class="bf-prod-buy"><span class="bf-prod-price">¥' + BF_BLIND_PRICE + '</span>' +
+      '<span class="bf-addzone"></span></div>' +
+      '</div></div>';
+  }
+  function bfIncenseRow(x) {
+    return '<div class="bf-prod" data-incense="' + x.name + '">' +
+      '<img class="bf-prod-img" src="' + x.img + '" alt="" loading="lazy">' +
+      '<div class="bf-prod-main">' +
+      '<div class="bf-prod-name">' + x.name + '</div>' +
+      '<p class="bf-prod-sub">' + x.sub + '</p>' +
+      '<div class="bf-prod-buy"><span class="bf-prod-price">¥' + BF_INCENSE_PRICE + '</span>' +
+      '<span class="bf-addzone"></span></div>' +
+      '</div></div>';
+  }
   function bfPlainRow(p, selSize, pct) {
     return '<div class="bf-prod' + (pct ? ' feat' : '') + '" data-key="' + p.key + '">' +
       '<img class="bf-prod-img" src="' + p.flat + '" alt="" loading="lazy">' +
@@ -3782,9 +3969,46 @@
     html += '<div class="bf-sec">设计款</div>';
     REALMS.forEach(function (r) { html += bfDesignRow(r.name + ' · ' + r.immortal, r.scent + ' · ' + r.crystal, r.img); });
     html += bfDesignRow('游园惊梦', '设计款 · 多宝手串', '');
+    html += '<div class="bf-sec">线香 · 10g/盒</div>';
+    BF_INCENSE.forEach(function (x) { html += bfIncenseRow(x); });
+    html += '<div class="bf-sec">心愿盲盒</div>';
+    html += bfBlindRow();
     shelf.innerHTML = html;
     bfSyncZones();
   }
+  var bbBuy = document.getElementById('bb-buy');
+  if (bbBuy) { bbBuy.addEventListener('click', function () { bfOpen(2); }); }
+  function bfSyncIncenseZones() {
+    document.querySelectorAll('[data-incense-zone]').forEach(function (zone) {
+      var name = zone.getAttribute('data-incense-zone');
+      var line = null;
+      for (var i = 0; i < bfCart.length; i++) { if (bfCart[i].id === 'incense-' + name) { line = bfCart[i]; break; } }
+      zone.innerHTML = line
+        ? '<span class="card-stepper"><button type="button" data-iz="-1" aria-label="减少">−</button><b>已加入 · ' + line.qty + '</b><button type="button" data-iz="1" aria-label="增加">＋</button></span>'
+        : '<button class="card-add" type="button">加入购物车</button>';
+    });
+  }
+  document.querySelectorAll('[data-incense-zone]').forEach(function (zone) {
+    zone.addEventListener('click', function (ev) {
+      var name = zone.getAttribute('data-incense-zone');
+      var zb = ev.target.closest('[data-iz]');
+      if (zb) {
+        for (var i = 0; i < bfCart.length; i++) {
+          if (bfCart[i].id === 'incense-' + name) {
+            bfCart[i].qty += parseInt(zb.getAttribute('data-iz'), 10);
+            if (bfCart[i].qty <= 0) { bfCart.splice(i, 1); }
+            break;
+          }
+        }
+        bfSave();
+      } else if (ev.target.closest('.card-add')) {
+        bfAddIncense(name);
+        bfToast('已加入购物车 · ' + name);
+      }
+      bfSyncIncenseZones();
+    });
+  });
+  bfSyncIncenseZones();
   document.getElementById('bf-shelf').addEventListener('click', function (ev) {
     var pill = ev.target.closest('.bf-pill');
     if (pill) {
@@ -3803,6 +4027,12 @@
         var p = bfPlainByKey(box.getAttribute('data-key'));
         var sel = box.querySelector('.bf-pill.on');
         if (p) { bfAddPlain(p, sel ? parseInt(sel.getAttribute('data-size'), 10) : 10); bfToast('已加入购物车 · ' + p.name); }
+      } else if (box.getAttribute('data-design') === '心愿盲盒') {
+        bfAdd({ id: 'design-心愿盲盒', kind: 'design', name: '心愿盲盒', spec: '盲盒 · 随机现串', price: BF_BLIND_PRICE });
+        bfToast('已加入购物车 · 心愿盲盒');
+      } else if (box.hasAttribute('data-incense')) {
+        bfAddIncense(box.getAttribute('data-incense'));
+        bfToast('已加入购物车 · ' + box.getAttribute('data-incense'));
       } else {
         bfAddDesign(box.getAttribute('data-design'), '设计款');
         bfToast('已加入购物车 · ' + box.getAttribute('data-design'));
@@ -3826,6 +4056,7 @@
       var sel = box.querySelector('.bf-pill.on');
       return 'plain-' + box.getAttribute('data-key') + '-' + (sel ? sel.getAttribute('data-size') : '10');
     }
+    if (box.hasAttribute('data-incense')) { return 'incense-' + box.getAttribute('data-incense'); }
     return 'design-' + box.getAttribute('data-design');
   }
   function bfSyncZones() {
@@ -3878,7 +4109,7 @@
     }).join('');
     var hasPlain = bfCart.some(function (it) { return it.kind === 'plain'; });
     var hasRing = bfCart.some(function (it) { return it.kind === 'ring'; });
-    if (hasPlain && !hasRing && !bfRingSeen) {
+    if (BF_RING_ON && hasPlain && !hasRing && !bfRingSeen) {
       var plainLines = bfCart.filter(function (it) { return it.kind === 'plain'; });
       var pairHtml = plainLines.map(function (it) {
         var rp = BF_RING_PAIR[it.name];
@@ -3970,9 +4201,10 @@
     var errs = {};
     if (!name) { errs.name = '请填收件人姓名。'; }
     if (!/^1\d{10}$/.test(phone)) { errs.phone = '请填 11 位手机号——客服确认订单时要用。'; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errs.email = '请填常用邮箱。'; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errs.email = '邮箱格式不太对，检查一下，或者留空也可以。'; }
     if (!addr) { errs.addr = '请填收货地址。'; }
-    if (!wrist) { errs.wrist = '请填腕围——串是按你的腕围现穿的。'; }
+    var needWrist = bfCart.some(function (it) { return it.kind === 'plain' || it.kind === 'design'; });
+    if (!wrist && needWrist) { errs.wrist = '请填腕围——串是按你的腕围现穿的。'; }
     var firstBad = null;
     [['name', 'bf-f-name'], ['phone', 'bf-f-phone'], ['email', 'bf-f-email'], ['addr', 'bf-f-addr'], ['wrist', 'bf-f-wrist']].forEach(function (pr) {
       var eEl = document.getElementById('bf-e-' + pr[0]);
@@ -4036,7 +4268,7 @@
     lines.push('收件：' + o.name + ' ' + o.phone);
     if (o.email) { lines.push('邮箱：' + o.email); }
     lines.push('地址：' + o.addr);
-    lines.push('腕围：' + o.wrist);
+    if (o.wrist) { lines.push('腕围：' + o.wrist); }
     if (o.note) { lines.push('备注：' + o.note); }
     return lines.join('\n');
   }
@@ -4108,11 +4340,36 @@
   // 七境详情「加入购物车」：借道 openRealm 记录当前境
   var bfRealmNow = null;
   var bfOpenRealmOrig = openRealm;
-  openRealm = function (r, card) { bfRealmNow = r; bfOpenRealmOrig(r, card); };
-  document.getElementById('rd-add').addEventListener('click', function () {
+  openRealm = function (r, card) { bfRealmNow = r; bfOpenRealmOrig(r, card); bfSyncRealmBuy(); };
+  // 七境详情购买行：与卡面同逻辑——加购后原地变步进器可改数量
+  function bfSyncRealmBuy() {
+    var zone = document.getElementById('rd-addzone');
+    if (!zone || !bfRealmNow) { return; }
+    var zid = 'design-' + bfRealmNow.name + ' · ' + bfRealmNow.immortal;
+    var line = null;
+    for (var i = 0; i < bfCart.length; i++) { if (bfCart[i].id === zid) { line = bfCart[i]; break; } }
+    zone.innerHTML = line
+      ? '<span class="card-stepper"><button type="button" data-rz="-1" aria-label="减少">−</button><b>已加入 · ' + line.qty + '</b><button type="button" data-rz="1" aria-label="增加">＋</button></span>'
+      : '<button class="btn solid" type="button" id="rd-add-btn">加入购物车</button>';
+  }
+  document.getElementById('rd-addzone').addEventListener('click', function (ev) {
     if (!bfRealmNow) { return; }
-    bfAddDesign(bfRealmNow.name + ' · ' + bfRealmNow.immortal, '设计款 · ' + bfRealmNow.scent + '｜' + bfRealmNow.crystal);
-    bfToast('已加入购物车 · ' + bfRealmNow.name + ' · ' + bfRealmNow.immortal);
+    var zid = 'design-' + bfRealmNow.name + ' · ' + bfRealmNow.immortal;
+    var zb = ev.target.closest('[data-rz]');
+    if (zb) {
+      for (var i = 0; i < bfCart.length; i++) {
+        if (bfCart[i].id === zid) {
+          bfCart[i].qty += parseInt(zb.getAttribute('data-rz'), 10);
+          if (bfCart[i].qty <= 0) { bfCart.splice(i, 1); }
+          break;
+        }
+      }
+      bfSave();
+    } else if (ev.target.closest('#rd-add-btn')) {
+      bfAddDesign(bfRealmNow.name + ' · ' + bfRealmNow.immortal, '设计款 · ' + bfRealmNow.scent + '｜' + bfRealmNow.crystal);
+      bfToast('已加入购物车 · ' + bfRealmNow.name + ' · ' + bfRealmNow.immortal);
+    }
+    bfSyncRealmBuy();
   });
   // 七境详情「复制链接」：复制当前带 #r= 的直达链接（打开直达这一款详情）
   document.getElementById('rd-share').addEventListener('click', function () {
@@ -4153,6 +4410,8 @@
     }
     var pnote = document.getElementById('bf-prefill-note');
     if (pnote) { pnote.hidden = !filled; }
+    var wlab = document.getElementById('bf-wrist-lab');
+    if (wlab) { wlab.textContent = bfCart.some(function (it) { return it.kind === 'plain' || it.kind === 'design'; }) ? '腕围' : '腕围（选填）'; }
   }
   document.getElementById('cx-bb-btn').addEventListener('click', function () { cxCloseTest(); bfOpen(2); });
 
