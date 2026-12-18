@@ -4771,9 +4771,55 @@
     try { orders = JSON.parse(localStorage.getItem('xian_orders') || '[]'); } catch (e) {}
     var mine = orders.filter(function (o) { return o.phone === phone; }).reverse();
     if (!mine.length) {
-      list.innerHTML = '<p class="bf-q-empty">这个手机号还没有订单记录——确认一下下单时填的手机号。<br>如果是在别的手机上下的单，把订单号发给客服，也能帮你查到。</p>';
-      return;
+      list.innerHTML = '<p class="bf-q-empty">正在查询…</p>';
     }
+    // 后台凭手机号补查：换了手机、清了记录，也能查到自己的订单
+    fetch(BF_API + '/api/orders-by-phone', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: phone })
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.orders) {
+          if (!mine.length) {
+            list.innerHTML = '<p class="bf-q-empty">这个手机号还没有订单记录——确认一下下单时填的手机号。</p>';
+          }
+          return;
+        }
+        var known = {};
+        mine.forEach(function (o) { known[o.no] = true; });
+        var extra = d.orders.filter(function (o) { return !known[o.orderNo]; });
+        if (!mine.length && !extra.length) {
+          list.innerHTML = '<p class="bf-q-empty">这个手机号还没有订单记录——确认一下下单时填的手机号。</p>';
+          return;
+        }
+        if (extra.length) {
+          var esc = function (t) {
+            return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          };
+          var html = extra.map(function (o) {
+            var when = '';
+            if (o.createdAt) {
+              var dt = new Date(o.createdAt);
+              var pd = function (x) { return (x < 10 ? '0' : '') + x; };
+              when = (dt.getMonth() + 1) + '月' + dt.getDate() + '日 ' + pd(dt.getHours()) + ':' + pd(dt.getMinutes());
+            }
+            var lines = o.items.map(function (it) {
+              return '<p class="bf-q-item">' + esc(it.name) + ' · ' + esc(it.spec) + ' × ' + it.qty + '</p>';
+            }).join('');
+            return '<div class="bf-qorder"><div class="bf-qorder-top"><b>' + esc(o.orderNo) + '</b><span>' + when + '</span></div>' + lines +
+              '<div class="bf-qorder-bot"><span>总计 ¥' + o.amount + ' · 包邮</span><span class="bf-qorder-st">' +
+              esc(o.statusLabel) + (o.logistics ? ' · 物流 ' + esc(o.logistics) : '') + '</span></div></div>';
+          }).join('');
+          if (mine.length) { list.insertAdjacentHTML('beforeend', html); }
+          else { list.innerHTML = html; }
+        }
+      })
+      .catch(function () {
+        if (!mine.length) {
+          list.innerHTML = '<p class="bf-q-empty">查询没成功，请稍后再试，或把订单号发给客服帮你查。</p>';
+        }
+      });
+    if (!mine.length) { return; }
     list.innerHTML = mine.map(function (o) {
       var when = '';
       if (o.ts) {
@@ -4796,7 +4842,7 @@
         .then(function (d) {
           if (!d || !d.label) { return; }
           var el = list.querySelector('.bf-qorder-st[data-no="' + o.no + '"]');
-          if (el) { el.textContent = d.label; }
+          if (el) { el.textContent = d.label + (d.logistics ? ' · 物流 ' + d.logistics : ''); }
           if (d.label !== '待确认') {
             var ew = list.querySelector('[data-edit-wrap="' + o.no + '"]');
             if (ew) { ew.remove(); }
@@ -4870,7 +4916,8 @@
         var lines = o.items.map(function (it) { return it.name + ' · ' + it.spec + ' × ' + it.qty; }).join('；');
         return '<div class="lc-order"><div class="top"><b>' + o.orderNo + '</b><span>¥' + o.amount + '</span></div>' +
           '<div class="muted">' + lines + '</div>' +
-          '<div class="muted">' + when + ' · <span class="st">' + o.statusLabel + '</span></div></div>';
+          '<div class="muted">' + when + ' · <span class="st">' + o.statusLabel + '</span>' +
+          (o.logistics ? ' · 物流 ' + String(o.logistics).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') : '') + '</div></div>';
       }).join('');
     }
   }
