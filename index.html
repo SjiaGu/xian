@@ -1358,6 +1358,15 @@
     font-size: 10.5px; letter-spacing: 0; margin-left: 7px; vertical-align: 1px; padding: 0 4px;
   }
   #bf-fab-n[hidden] { display: none; }
+  #bf-cart-fab {
+    position: absolute; left: 50%; transform: translateX(-50%); bottom: 18px; z-index: 5;
+    border: 1px solid var(--brown-deep); background: var(--brown-deep); color: #FBF8F1;
+    border-radius: 999px; padding: 11px 22px; font-size: 13.5px; letter-spacing: .14em;
+    box-shadow: 0 6px 18px rgba(60, 45, 30, .25); cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  }
+  #bf-cart-fab[hidden] { display: none; }
+  #bf-v1, #bf-v2 { padding-bottom: 76px; }
   .bf-overlay {
     position: fixed; inset: 0; width: 100%; z-index: 320;
     background: var(--bg); display: none; flex-direction: column; overflow: hidden;
@@ -3282,6 +3291,7 @@
     </ol>
     <button class="bf-close" id="bf-close" type="button" aria-label="关闭购买">×</button>
   </div>
+  <button id="bf-cart-fab" type="button" hidden aria-label="查看购物车并计价"><svg class="buy-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 11.2a1.6 1.6 0 0 1-1.6 1.5H7.9a1.6 1.6 0 0 1-1.6-1.5L5.2 8z"/><path d="M8.6 10.2V6.7a3.4 3.4 0 0 1 6.8 0v3.5"/></svg><span id="bf-cart-fab-t"></span></button>
   <div class="bf-scroll" id="bf-scroll">
     <section class="bf-view" id="bf-v1">
       <h3 class="bf-h">先闻一闻，还是直接选？</h3>
@@ -3925,11 +3935,20 @@
   }
   function bfCount() { return bfCart.reduce(function (s, it) { return s + it.qty; }, 0); }
   function bfTotal() { return bfCart.reduce(function (s, it) { return s + it.price * it.qty; }, 0); }
+  var bfStep = 1;
   function bfFabUpdate() {
     var badge = document.getElementById('bf-fab-n');
     var n = bfCount();
     badge.hidden = n === 0;
     badge.textContent = n;
+    var cf = document.getElementById('bf-cart-fab');
+    if (cf) {
+      var show = n > 0 && (bfStep === 1 || bfStep === 2);
+      cf.hidden = !show;
+      if (show) {
+        document.getElementById('bf-cart-fab-t').textContent = '购物车 · ' + n + ' 件 · ¥' + bfTotal();
+      }
+    }
   }
   function bfAdd(item) {
     for (var i = 0; i < bfCart.length; i++) {
@@ -3952,6 +3971,8 @@
   // 全站统一加购反馈：同一条提示，点按直达计价——不再有的跳页、有的没动静
   var bfToastTimer = null;
   function bfToast(msg) {
+    // 购买浮层里已有悬浮购物车作反馈，不再叠一层提示
+    if (bfOverlay && bfOverlay.classList.contains('open')) { return; }
     var t = document.getElementById('bf-toast');
     if (!t) { return; }
     t.innerHTML = msg + '<span class="bf-toast-go">去结算 →</span>';
@@ -3985,6 +4006,7 @@
     document.body.style.overflow = subViewOpen ? 'hidden' : '';
   }
   function bfGo(n) {
+    bfStep = n;
     [1, 2, 3, 4, 5, 6].forEach(function (i) {
       document.getElementById('bf-v' + i).hidden = i !== n;
       if (i <= 5) {
@@ -3999,6 +4021,7 @@
     if (n === 3) { bfRenderCart(); }
     if (n === 4) { bfPrefillForm(); bfRenderFormSum(); }
     if (n === 6) { bfPrepLookup(); }
+    bfFabUpdate();
     bfScroll.scrollTop = 0;
   }
   // 结算表单顶部固定摘要：品名＋规格＋数量、合计与包邮，进表单先看清这一单
@@ -4493,6 +4516,7 @@
   document.getElementById('bf-to-test').addEventListener('click', function () { bfClose(); cxOpenTest('flow'); });
   document.getElementById('bf-skip').addEventListener('click', function () { bfGo(2); });
   document.getElementById('bf-to-cart').addEventListener('click', function () { bfGo(3); });
+  document.getElementById('bf-cart-fab').addEventListener('click', function () { bfGo(3); });
   document.getElementById('bf-to-form').addEventListener('click', function () { bfGo(4); });
   document.querySelectorAll('#buy-flow .bf-back').forEach(function (b) {
     b.addEventListener('click', function () { bfGo(parseInt(b.getAttribute('data-back'), 10)); });
