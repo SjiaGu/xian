@@ -886,6 +886,54 @@
   .cm-x { position: absolute; top: 8px; right: 12px; background: none; border: 0; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px; }
   .cm-title { font-size: 16px; letter-spacing: .18em; color: var(--ink); margin-bottom: 16px; }
   .cm-card img { width: 188px; height: 188px; display: block; margin: 0 auto; }
+  /* ===== 注册 / 登录中心：A 先期合伙人 · B 渠道代理 · C 消费者 ===== */
+  .nav-login-btn {
+    border: 1px solid var(--brown); background: none; color: var(--brown-deep);
+    border-radius: 999px; padding: 7px 16px; font-family: inherit; font-size: 13px;
+    letter-spacing: .14em; cursor: pointer; white-space: nowrap;
+  }
+  .nav-login-btn:hover { background: rgba(179, 162, 132, .16); }
+  #nav-login-m { display: none; }
+  @media (max-width: 680px) {
+    #nav-login-m { display: inline-block; margin-left: auto; padding: 6px 13px; font-size: 12.5px; }
+  }
+  .lc-card { text-align: left; width: 400px; max-height: calc(100vh - 40px); overflow-y: auto; }
+  .lc-title { font-size: 17px; letter-spacing: .18em; color: var(--ink); margin-bottom: 4px; }
+  .lc-sub { font-size: 12.5px; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+  .lc-role { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    border: 1px solid var(--line); background: #FDFBF6; padding: 13px 15px; margin-bottom: 10px;
+    text-decoration: none; color: var(--ink); }
+  .lc-role:hover { border-color: var(--brown); }
+  .lc-role b { font-size: 14.5px; letter-spacing: .1em; font-weight: 600; }
+  .lc-role .lc-role-note { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; letter-spacing: .04em; }
+  .lc-role .lc-go { color: var(--brown); font-size: 13px; white-space: nowrap; }
+  .lc-benefits { border: 1px solid var(--line); background: #F7F2E9; padding: 13px 15px; margin-bottom: 14px; }
+  .lc-benefits p { margin: 0 0 7px; font-size: 13px; line-height: 1.85; color: var(--ink-soft); }
+  .lc-benefits p:last-child { margin-bottom: 0; }
+  .lc-benefits b { color: var(--brown-deep); }
+  .lc-tabs { display: flex; gap: 22px; margin-bottom: 4px; }
+  .lc-tabs button { background: none; border: none; font-family: inherit; font-size: 14px;
+    letter-spacing: .14em; color: var(--muted); padding: 6px 0; cursor: pointer;
+    border-bottom: 1.5px solid transparent; }
+  .lc-tabs button.on { color: var(--brown-deep); border-bottom-color: var(--brown-deep); font-weight: 600; }
+  .lc-field label { display: block; font-size: 12px; letter-spacing: .1em; color: var(--ink-soft); margin: 12px 0 5px; }
+  .lc-field input { width: 100%; padding: 11px 12px; border: 1px solid var(--line); background: #fff;
+    font-family: inherit; font-size: 15px; color: var(--ink); border-radius: 2px; }
+  .lc-field input:focus { outline: none; border-color: var(--brown); }
+  .lc-submit { display: block; width: 100%; margin-top: 18px; padding: 12px;
+    border: 1px solid var(--brown-deep); background: var(--brown-deep); color: #FBF8F1;
+    font-family: inherit; font-size: 14px; letter-spacing: .24em; cursor: pointer; border-radius: 999px; }
+  .lc-submit:disabled { opacity: .55; }
+  .lc-err { color: #9A3B2E; font-size: 12.5px; margin-top: 10px; min-height: 1em; }
+  .lc-guest { font-size: 12px; color: var(--muted); line-height: 1.8; margin-top: 12px; text-align: center; }
+  .lc-order { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.75; }
+  .lc-order:last-child { border-bottom: none; }
+  .lc-order .top { display: flex; justify-content: space-between; gap: 10px; }
+  .lc-order .muted { color: var(--muted); font-size: 12px; }
+  .lc-order .st { color: var(--brown-deep); }
+  .lc-logout { background: none; border: none; font-family: inherit; font-size: 12.5px;
+    letter-spacing: .14em; color: var(--ink-soft); text-decoration: underline;
+    text-underline-offset: 4px; cursor: pointer; padding: 8px 0; }
   .cm-cap { font-size: 12.5px; color: var(--muted); letter-spacing: .08em; margin-top: 10px; }
   .cm-mail { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px dashed var(--line); margin-top: 18px; padding: 14px 6px 2px; border-radius: 6px; }
   .cm-mail.hl { background: #F3EAD9; }
@@ -1560,6 +1608,8 @@
   .bf-q-item { font-size: 13px; color: var(--ink-soft); margin: 2px 0; }
   .bf-qorder-bot { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--ink); }
   .bf-qorder-st { color: var(--brown-deep); }
+  .bf-qorder-edit { display: flex; justify-content: flex-end; margin-top: 6px; }
+  .bf-qorder-edit button { background: none; border: none; padding: 4px 0; font-family: inherit; font-size: 12.5px; letter-spacing: .08em; color: var(--brown); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .bf-q-empty { font-size: 13px; line-height: 1.9; color: var(--ink-soft); border: 1px dashed var(--line); padding: 14px 15px; }
   .bf-pay-note { font-size: 12.5px; color: var(--muted); margin: 0 0 20px; }
   .bf-sum-t { font-size: 11px; letter-spacing: .26em; color: var(--brown); margin: 18px 0 7px; }
@@ -1746,7 +1796,9 @@
         <a href="#daily-new">上新预告<span class="nm-tag">新品先在这里</span></a>
       </div>
     </div>
+    <button class="nav-login-btn" id="nav-login" type="button">注册 / 登录</button>
   </div>
+  <button class="nav-login-btn" id="nav-login-m" type="button">注册 / 登录</button>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-panel">
     <span class="nav-line" aria-hidden="true"></span>
     <span class="nav-line" aria-hidden="true"></span>
@@ -2509,6 +2561,7 @@
         <a href="javascript:void(0)" id="ft-wx">微信咨询</a>
         <a href="javascript:void(0)" id="ft-mail">邮箱咨询</a>
         <a href="javascript:void(0)" id="ft-coop">洽谈合作</a>
+        <a href="/partner">合伙人登录</a>
       </div>
     </div>
     <div class="footer-note">
@@ -2537,6 +2590,42 @@
   </div>
 </div>
 
+
+<!-- ===== 注册 / 登录中心：A 先期合伙人 · B 渠道代理 · C 消费者 ===== -->
+<div class="cm-overlay" id="login-center" role="dialog" aria-modal="true" aria-label="注册登录" aria-hidden="true">
+  <div class="cm-card lc-card">
+    <button class="cm-x" id="lc-close" type="button" aria-label="关闭">×</button>
+    <div class="lc-title">注册 / 登录</div>
+    <p class="lc-sub">用手机号登录，系统自动识别你的身份。</p>
+    <div id="lc-member-box">
+      <div class="lc-benefits">
+        <p><b>每月抽奖</b>——每月 8 日晚 8 点，从注册香友中抽取一位，赠香饰礼物一份。</p>
+        <p><b>下单免填</b>——收货信息替你留存，第二次下单直接提取，不用再填一遍。</p>
+        <p><b>订单可查</b>——下过的每一单、确认到哪一步，随时凭手机号查看。</p>
+      </div>
+      <div id="lc-auth">
+        <div class="lc-tabs">
+          <button type="button" id="lc-tab-login" class="on">登录</button>
+          <button type="button" id="lc-tab-register">注册成为香友</button>
+        </div>
+        <form id="lc-form">
+          <div class="lc-field"><label for="lc-phone">手机号</label>
+            <input id="lc-phone" type="tel" inputmode="numeric" autocomplete="username" maxlength="11" placeholder="11 位手机号"></div>
+          <div class="lc-field"><label for="lc-pw">密码</label>
+            <input id="lc-pw" type="password" autocomplete="current-password" placeholder="至少 6 位"></div>
+          <button class="lc-submit" id="lc-submit" type="submit">登 录</button>
+          <p class="lc-err" id="lc-err"></p>
+        </form>
+        <p class="lc-guest">先期合伙人与渠道代理，用开通时的手机号直接登录。<br>不注册也能下单——下单留的手机号，就是你的香友号。</p>
+      </div>
+      <div id="lc-me" hidden>
+        <p class="lc-sub" id="lc-me-line" style="margin-bottom:8px"></p>
+        <div id="lc-orders"></div>
+        <button class="lc-logout" id="lc-logout" type="button">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ===== 素串详情 · 全屏覆盖层：点卡片在此打开，只显示这一款，关掉回到素串网格原位；
      内里与原页展开版一字未动 —— 眉题（品名＋分类）＋无锁版上手图（自然比例完整呈现，无羽化）＋图下小字标＋诗行文案＋珠径一行＋收起键 ===== -->
@@ -3996,6 +4085,7 @@
     bfGo(step || 1);
   }
   function bfClose() {
+    bfEditNo = null;
     bfOverlay.classList.remove('open');
     bfOverlay.setAttribute('aria-hidden', 'true');
     bfFab.style.display = '';
@@ -4019,7 +4109,11 @@
     if (n === 1) { bfRenderStep1(); }
     if (n === 2) { bfRenderShelf(); }
     if (n === 3) { bfRenderCart(); }
-    if (n === 4) { bfPrefillForm(); bfRenderFormSum(); }
+    if (n === 4) {
+      bfPrefillForm(); bfRenderFormSum();
+      var sb = document.querySelector('#bf-form button[type="submit"]');
+      if (sb) { sb.textContent = bfEditNo ? '保存修改 →' : '提交订单 →'; }
+    }
     if (n === 6) { bfPrepLookup(); }
     bfFabUpdate();
     bfScroll.scrollTop = 0;
@@ -4380,6 +4474,50 @@
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '提交中…'; }
     var cartSnapshot = bfCart.slice();
     var totalSnapshot = bfTotal();
+    if (bfEditNo) {
+      var editNo = bfEditNo;
+      var editItems = bfApiItems(cartSnapshot);
+      function editFail(msg) {
+        err.hidden = false;
+        err.textContent = msg;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '保存修改 →'; }
+      }
+      if (!editItems) { editFail('这单里有暂时改不了的商品，请联系客服调整。'); return; }
+      fetch(BF_API + '/api/order-edit', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderNo: editNo, phone: phone, recipient: name, email: email,
+          address: addr + (note ? '（备注：' + note + '）' : ''), wrist: wrist, items: editItems
+        })
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok && res.d && res.d.order) {
+            var updated = null;
+            try {
+              var all = JSON.parse(localStorage.getItem('xian_orders') || '[]');
+              all.forEach(function (x) {
+                if (x.no === editNo) {
+                  x.items = cartSnapshot; x.total = res.d.order.amount;
+                  x.name = name; x.email = email; x.addr = addr; x.wrist = wrist; x.note = note;
+                  x.status = '待确认'; x.synced = true;
+                  updated = x;
+                }
+              });
+              localStorage.setItem('xian_orders', JSON.stringify(all));
+            } catch (e) {}
+            bfEditNo = null;
+            bfCart = [];
+            bfSave();
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '提交订单 →'; }
+            bfRenderDone(updated || { no: editNo, total: res.d.order.amount, items: cartSnapshot, name: name, phone: phone, email: email, addr: addr, wrist: wrist, note: note }, true);
+            bfGo(5);
+          } else {
+            editFail((res.d && res.d.error) || '修改没保存成功，请稍后再试，或联系客服。');
+          }
+        })
+        .catch(function () { editFail('网络不通，修改还没保存——请稍后再试一次。'); });
+      return;
+    }
     // 先把订单送到服务端（带渠道归属、金额服务端重算）；接口不通回落本地订单号，不挡客人
     var apiItems = bfApiItems(cartSnapshot);
     if (!apiItems) { bfFinishOrder(null, totalSnapshot, false); return; }
@@ -4458,7 +4596,7 @@
     if (o.note) { lines.push('备注：' + o.note); }
     return lines.join('\n');
   }
-  function bfRenderDone(o) {
+  function bfRenderDone(o, edited) {
     var sum = bfOrderText(o).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     var echo = '';
     if (bfAutoMember) {
@@ -4471,7 +4609,7 @@
         '<div class="bf-gift"><div class="bf-gift-t">香友礼遇 · 已记在你名下</div><ul class="bf-gift-list"><li>每月 8 日晚 8 点摇奖，赠新品小样或线香一份</li><li>新品、限量款优先开放</li><li>下次购买更加便捷，凭电话认你</li></ul></div></div>';
     }
     document.getElementById('bf-done').innerHTML =
-      '<h3 class="bf-h">订单已生成</h3>' +
+      '<h3 class="bf-h">' + (edited ? '订单已修改' : '订单已生成') + '</h3>' +
       '<div class="bf-order-no">' + o.no + '</div>' +
       '<p class="bf-done-total">应付 <b>¥' + o.total + '</b> · 含邮费</p>' +
       (bfLastSaveOk ? '' : '<p class="bf-done-warn">这台设备没能保存订单记录，查订单里不会有这一单——请把订单号发给客服，或截图保存这一页。</p>') +
@@ -4645,7 +4783,10 @@
       }
       var lines = o.items.map(function (it) { return '<p class="bf-q-item">' + it.name + ' · ' + it.spec + ' × ' + it.qty + '</p>'; }).join('');
       return '<div class="bf-qorder"><div class="bf-qorder-top"><b>' + o.no + '</b><span>' + when + '</span></div>' + lines +
-        '<div class="bf-qorder-bot"><span>总计 ¥' + o.total + ' · 包邮</span><span class="bf-qorder-st" data-no="' + o.no + '">' + (o.status || '待确认') + '</span></div></div>';
+        '<div class="bf-qorder-bot"><span>总计 ¥' + o.total + ' · 包邮</span><span class="bf-qorder-st" data-no="' + o.no + '">' + (o.status || '待确认') + '</span></div>' +
+        ((o.status || '待确认') === '待确认'
+          ? '<div class="bf-qorder-edit" data-edit-wrap="' + o.no + '"><button type="button" data-edit="' + o.no + '">查看订单 · 增减商品 →</button></div>'
+          : '') + '</div>';
     }).join('');
     // 已进后台的订单，向后台核对真实状态（确认收款/发货后客人这边同步更新）
     mine.forEach(function (o) {
@@ -4656,6 +4797,10 @@
           if (!d || !d.label) { return; }
           var el = list.querySelector('.bf-qorder-st[data-no="' + o.no + '"]');
           if (el) { el.textContent = d.label; }
+          if (d.label !== '待确认') {
+            var ew = list.querySelector('[data-edit-wrap="' + o.no + '"]');
+            if (ew) { ew.remove(); }
+          }
           try {
             var all = JSON.parse(localStorage.getItem('xian_orders') || '[]');
             all.forEach(function (x) { if (x.no === o.no) { x.status = d.label; } });
@@ -4665,6 +4810,159 @@
         .catch(function () {});
     });
   }
+  var bfEditNo = null;
+  function bfStartEdit(no) {
+    var orders = [];
+    try { orders = JSON.parse(localStorage.getItem('xian_orders') || '[]'); } catch (e) {}
+    var o = null;
+    orders.forEach(function (x) { if (x.no === no) { o = x; } });
+    if (!o) { return; }
+    bfEditNo = no;
+    bfCart = JSON.parse(JSON.stringify(o.items || []));
+    bfSave();
+    [['bf-f-name', o.name], ['bf-f-phone', o.phone], ['bf-f-email', o.email], ['bf-f-addr', o.addr], ['bf-f-wrist', o.wrist], ['bf-f-note', o.note]].forEach(function (pr) {
+      var el = document.getElementById(pr[0]);
+      if (el) { el.value = pr[1] || ''; }
+    });
+    bfGo(2);
+  }
+  document.getElementById('bf-q-list').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-edit]');
+    if (b) { bfStartEdit(b.getAttribute('data-edit')); }
+  });
+  // ----- 注册 / 登录中心 -----
+  var lcMode = 'login';
+  var lcToken = '';
+  try { lcToken = localStorage.getItem('xian_member_token') || ''; } catch (e) {}
+  function lcSetNavLabel(phone) {
+    var t = phone ? '香友 · ' + phone.slice(-4) : '注册 / 登录';
+    ['nav-login', 'nav-login-m'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.textContent = t; }
+    });
+  }
+  function lcApplyMember(d) {
+    // 登录后把留存信息同步进本机香友资料，结账自动提取
+    var m = d.member;
+    bfMember = bfMember || { orders: [], coupons: [], sign: null, joinedTs: Date.now() };
+    bfMember.phone = m.phone;
+    if (m.name && m.name !== '香友') { bfMember.name = m.name; }
+    if (m.address) { bfMember.addr = m.address; }
+    if (m.wrist) { bfMember.wrist = m.wrist; }
+    if (m.email) { bfMember.email = m.email; }
+    bfSaveMember();
+    lcSetNavLabel(m.phone);
+    document.getElementById('lc-auth').hidden = true;
+    var me = document.getElementById('lc-me');
+    me.hidden = false;
+    document.getElementById('lc-me-line').textContent =
+      '香友 ' + m.phone.slice(0, 3) + '****' + m.phone.slice(-4) + '，已登录。每月 8 日晚 8 点抽奖，你在抽取名单里。';
+    var box = document.getElementById('lc-orders');
+    if (!d.orders.length) {
+      box.innerHTML = '<p class="lc-guest" style="text-align:left">还没有订单记录。</p>';
+    } else {
+      box.innerHTML = d.orders.map(function (o) {
+        var when = '';
+        if (o.createdAt) {
+          var dt = new Date(o.createdAt);
+          when = (dt.getMonth() + 1) + '月' + dt.getDate() + '日';
+        }
+        var lines = o.items.map(function (it) { return it.name + ' · ' + it.spec + ' × ' + it.qty; }).join('；');
+        return '<div class="lc-order"><div class="top"><b>' + o.orderNo + '</b><span>¥' + o.amount + '</span></div>' +
+          '<div class="muted">' + lines + '</div>' +
+          '<div class="muted">' + when + ' · <span class="st">' + o.statusLabel + '</span></div></div>';
+      }).join('');
+    }
+  }
+  function lcLoadMe() {
+    if (!lcToken) { return; }
+    fetch(BF_API + '/api/member/me', { headers: { Authorization: 'Bearer ' + lcToken } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && d.member) { lcApplyMember(d); }
+        else {
+          lcToken = '';
+          try { localStorage.removeItem('xian_member_token'); } catch (e) {}
+          lcSetNavLabel('');
+        }
+      })
+      .catch(function () {});
+  }
+  function lcOpen() {
+    var m = document.getElementById('login-center');
+    m.classList.add('open');
+    m.setAttribute('aria-hidden', 'false');
+    lcLoadMe();
+  }
+  function lcClose() {
+    var m = document.getElementById('login-center');
+    m.classList.remove('open');
+    m.setAttribute('aria-hidden', 'true');
+  }
+  ['nav-login', 'nav-login-m'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener('click', lcOpen); }
+  });
+  document.getElementById('lc-close').addEventListener('click', lcClose);
+  document.getElementById('login-center').addEventListener('click', function (ev) {
+    if (ev.target === this) { lcClose(); }
+  });
+  function lcSetMode(mode) {
+    lcMode = mode;
+    document.getElementById('lc-tab-login').classList.toggle('on', mode === 'login');
+    document.getElementById('lc-tab-register').classList.toggle('on', mode === 'register');
+    document.getElementById('lc-submit').textContent = mode === 'login' ? '登 录' : '注册成为香友';
+    document.getElementById('lc-err').textContent = '';
+  }
+  document.getElementById('lc-tab-login').addEventListener('click', function () { lcSetMode('login'); });
+  document.getElementById('lc-tab-register').addEventListener('click', function () { lcSetMode('register'); });
+  document.getElementById('lc-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var phone = document.getElementById('lc-phone').value.trim();
+    var pw = document.getElementById('lc-pw').value;
+    var err = document.getElementById('lc-err');
+    var btn = document.getElementById('lc-submit');
+    if (!/^1\d{10}$/.test(phone)) { err.textContent = '请填 11 位手机号。'; return; }
+    if (pw.length < 6) { err.textContent = '密码至少 6 位。'; return; }
+    err.textContent = '';
+    btn.disabled = true;
+    btn.textContent = lcMode === 'login' ? '登录中…' : '注册中…';
+    fetch(BF_API + (lcMode === 'login' ? '/api/auth/login' : '/api/member/register'), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: phone, password: pw })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        btn.disabled = false;
+        btn.textContent = lcMode === 'login' ? '登 录' : '注册成为香友';
+        if (res.ok && res.d.token && (res.d.type === 'partner' || res.d.type === 'channel')) {
+          // 合伙人 / 渠道：带登录状态进后台
+          try { localStorage.setItem('xian_partner_token', res.d.token); } catch (e) {}
+          window.location.href = '/partner';
+        } else if (res.ok && res.d.token) {
+          lcToken = res.d.token;
+          try { localStorage.setItem('xian_member_token', lcToken); } catch (e) {}
+          lcLoadMe();
+        } else {
+          err.textContent = (res.d && res.d.error) || '没成功，请稍后再试。';
+        }
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = lcMode === 'login' ? '登 录' : '注册成为香友';
+        err.textContent = '网络不通，请稍后再试。';
+      });
+  });
+  document.getElementById('lc-logout').addEventListener('click', function () {
+    fetch(BF_API + '/api/member/logout', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + lcToken }, body: '{}'
+    }).catch(function () {});
+    lcToken = '';
+    try { localStorage.removeItem('xian_member_token'); } catch (e) {}
+    lcSetNavLabel('');
+    document.getElementById('lc-me').hidden = true;
+    document.getElementById('lc-auth').hidden = false;
+  });
+  lcLoadMe();
   document.getElementById('bf-to-lookup').addEventListener('click', function () { bfGo(6); });
   document.getElementById('ft-orders').addEventListener('click', function () { bfOpen(6); });
   document.getElementById('bf-q-btn').addEventListener('click', bfRenderLookup);
