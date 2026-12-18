@@ -4621,8 +4621,25 @@
       }
       var lines = o.items.map(function (it) { return '<p class="bf-q-item">' + it.name + ' · ' + it.spec + ' × ' + it.qty + '</p>'; }).join('');
       return '<div class="bf-qorder"><div class="bf-qorder-top"><b>' + o.no + '</b><span>' + when + '</span></div>' + lines +
-        '<div class="bf-qorder-bot"><span>总计 ¥' + o.total + ' · 包邮</span><span class="bf-qorder-st">' + (o.status || '待确认') + '</span></div></div>';
+        '<div class="bf-qorder-bot"><span>总计 ¥' + o.total + ' · 包邮</span><span class="bf-qorder-st" data-no="' + o.no + '">' + (o.status || '待确认') + '</span></div></div>';
     }).join('');
+    // 已进后台的订单，向后台核对真实状态（确认收款/发货后客人这边同步更新）
+    mine.forEach(function (o) {
+      if (!o.synced) { return; }
+      fetch(BF_API + '/api/order-status?orderNo=' + encodeURIComponent(o.no) + '&phone=' + encodeURIComponent(phone))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.label) { return; }
+          var el = list.querySelector('.bf-qorder-st[data-no="' + o.no + '"]');
+          if (el) { el.textContent = d.label; }
+          try {
+            var all = JSON.parse(localStorage.getItem('xian_orders') || '[]');
+            all.forEach(function (x) { if (x.no === o.no) { x.status = d.label; } });
+            localStorage.setItem('xian_orders', JSON.stringify(all));
+          } catch (e) {}
+        })
+        .catch(function () {});
+    });
   }
   document.getElementById('bf-to-lookup').addEventListener('click', function () { bfGo(6); });
   document.getElementById('ft-orders').addEventListener('click', function () { bfOpen(6); });
