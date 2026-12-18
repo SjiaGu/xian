@@ -55,6 +55,10 @@
     background: rgba(247,242,233,0.94); backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--line);
   }
+  /* ===== 渠道子页横幅（/b/<slug>、/a/<slug>，脚本识别渠道后显示） ===== */
+  .channel-bar { display: none; text-align: center; padding: 7px 16px 6px; background: var(--bg-soft); border-bottom: 1px solid var(--line); color: var(--ink-soft); font-size: 12.5px; letter-spacing: .14em; }
+  .channel-bar.on { display: block; }
+  .channel-bar b { color: var(--brown-deep); font-weight: 600; }
   .nav-logo { display: flex; align-items: center; gap: 12px; min-height: 44px; }
   .nav-logo img { height: 42px; width: auto; }
   .nav-logo .nav-word { font-size: 12px; letter-spacing: .42em; color: var(--ink-soft); font-weight: 400; }
@@ -1761,6 +1765,7 @@
     </div>
   </div>
 </nav>
+<div class="channel-bar" id="channel-bar" role="note"></div>
 
 <!-- ===== 首屏 Hero：头图整幅满幅、底部羽化（用户亲手 P 干净的版本），文字组下放到青绿烟缕转弯的弯处、标题坐进弯钩 ===== -->
 <header class="hero" id="top">
@@ -2513,7 +2518,7 @@
   <div class="cm-card">
     <button class="cm-x" id="cm-close" type="button" aria-label="关闭">×</button>
     <div class="cm-title" id="cm-title">微信咨询</div>
-    <img src="images/kefu-qr.png" alt="企业微信二维码">
+    <img id="cm-qr" src="images/kefu-qr.png" alt="企业微信二维码">
     <div class="cm-cap">企业微信 · 扫码添加</div>
     <div class="cm-mail" id="cm-mail-row">
       <span>邮箱　58623184@qq.com</span>
@@ -3804,15 +3809,104 @@
     if (bfSaved && bfSaved.items) { bfCart = bfSaved.items; bfRingSeen = !!bfSaved.ringSeen; }
     if (!BF_RING_ON) { bfCart = bfCart.filter(function (it) { return it.kind !== 'ring'; }); }
   } catch (e) {}
-  // 代理归属参数：一期只记录（?agent=码，首次写入本地），不启用子站；订单提交时带上归属码。
+  // ===== 渠道归属（2026-12-14 上线）：/b/<slug> 渠道子页、/a/<slug> 合伙人子页、?agent=<slug> 兼容旧链接。
+  // 归属存本地 30 天（客人关掉页面再回来下单仍归该渠道）；下单 POST /api/orders 带 channelSlug，
+  // 接口不通时回落本地订单流程，不挡客人。渠道有自己的客服码则换码，无则用总部码。
+  var BF_API = (location.hostname === 'xiaoxian.art' || location.hostname === 'www.xiaoxian.art') ? '' : 'https://xiaoxian.art';
+  var bfChannel = null; // { slug, name, kefuQr }
+  var bfKefuQr = 'images/kefu-qr.png';
   (function () {
-    try {
-      var m = /[?&]agent=([^&#]+)/.exec(location.search);
-      if (m && !localStorage.getItem('xian_agent')) {
-        localStorage.setItem('xian_agent', JSON.stringify({ code: decodeURIComponent(m[1]), ts: Date.now() }));
-      }
-    } catch (e) {}
+    var slug = null;
+    var m = /^\/(?:b|a)\/([a-z0-9][a-z0-9-]*)\/?$/i.exec(location.pathname);
+    if (m) { slug = m[1].toLowerCase(); }
+    if (!slug) {
+      var q = /[?&]agent=([^&#]+)/.exec(location.search);
+      if (q) { try { slug = decodeURIComponent(q[1]).toLowerCase(); } catch (e) {} }
+    }
+    if (slug && !/^[a-z0-9][a-z0-9-]*$/.test(slug)) { slug = null; }
+    if (slug) {
+      try {
+        localStorage.setItem('xian_channel', JSON.stringify({ slug: slug, ts: Date.now() }));
+        if (!localStorage.getItem('xian_agent')) {
+          localStorage.setItem('xian_agent', JSON.stringify({ code: slug, ts: Date.now() }));
+        }
+      } catch (e) {}
+    } else {
+      try {
+        var saved = JSON.parse(localStorage.getItem('xian_channel') || 'null');
+        if (saved && saved.slug && Date.now() - saved.ts < 30 * 24 * 3600 * 1000) { slug = saved.slug; }
+      } catch (e) {}
+    }
+    if (!slug) { return; }
+    bfChannel = { slug: slug, name: '', kefuQr: '' };
+    fetch(BF_API + '/api/channel/' + encodeURIComponent(slug))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.channel) {
+          // 链接失效或渠道到期：清归属、回落主站，不打扰客人
+          bfChannel = null;
+          try { localStorage.removeItem('xian_channel'); } catch (e) {}
+          return;
+        }
+        bfChannel.name = d.channel.name || '';
+        bfChannel.kefuQr = /^https:\/\/[^\s"'<>]+$/.test(d.channel.kefuQr || '') ? d.channel.kefuQr : '';
+        if (bfChannel.kefuQr) {
+          bfKefuQr = bfChannel.kefuQr;
+          var cmQr = document.getElementById('cm-qr');
+          if (cmQr) { cmQr.src = bfKefuQr; }
+        }
+        if (bfChannel.name) {
+          var bar = document.getElementById('channel-bar');
+          if (bar) {
+            document.documentElement.style.overflowAnchor = 'none';
+            bar.innerHTML = '<b></b> · 仙 XIAN 合作渠道';
+            bar.querySelector('b').textContent = bfChannel.name;
+            bar.classList.add('on');
+          }
+          document.title = bfChannel.name + '｜仙 XIAN · 一香一石，腕底东方';
+        }
+      })
+      .catch(function () { /* 接口不通：保留归属 slug，下单时再试，页面照常 */ });
   })();
+  // 渠道子页带 <base href="/">，页内锚点会被解析到首页路径——拦下来在本页平滑滚动
+  if (document.querySelector('base')) {
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!a) { return; }
+      var id = a.getAttribute('href').slice(1);
+      if (!id) { return; }
+      var el = document.getElementById(id);
+      if (!el) { return; }
+      ev.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    });
+  }
+  // 购物车 → 服务端商品编码（金额由服务端按定版价重算，前端价格只作展示）
+  var BF_PLAIN_CODES = { '黑龙涎': 1, '白龙涎': 4, '山泉白茶': 7, '西湖龙井': 10, '梦灵香': 13, '木樨香': 16, '玫瑰栖霞': 19, '帐中香': 22 }; // 8mm 基码序号，10mm +1、12mm +2
+  var BF_DESIGN_CODES = { '桂庭': 'W025', '玄岫': 'W026', '月涧': 'W027', '山晓': 'W028', '幽帷': 'W029', '枕云': 'W030', '芳尘': 'W031', '游园惊梦': 'W032', '心愿盲盒': 'W033' };
+  var BF_INCENSE_CODES = { '浓情咖啡香': 'W034', '玫瑰红茶': 'W035', '柚见龙井春': 'W036', '鹅梨王': 'W037' };
+  function bfApiItems(cart) {
+    var out = [];
+    for (var i = 0; i < cart.length; i++) {
+      var it = cart[i], code = null;
+      if (it.kind === 'plain') {
+        var base = BF_PLAIN_CODES[it.name];
+        var size = /(\d+)mm/.exec(it.spec || '');
+        if (base && size) {
+          var off = size[1] === '8' ? 0 : size[1] === '10' ? 1 : size[1] === '12' ? 2 : -1;
+          if (off >= 0) { code = 'W' + ('00' + (base + off)).slice(-3); }
+        }
+      } else if (it.kind === 'design') {
+        code = BF_DESIGN_CODES[String(it.name).split(' · ')[0]] || null;
+      } else if (it.kind === 'incense') {
+        code = BF_INCENSE_CODES[it.name] || null;
+      }
+      if (!code) { return null; } // 有对不上的商品（如戒指换购未上架）→ 整单回落本地，不拆单
+      out.push({ code: code, qty: it.qty });
+    }
+    return out.length ? out : null;
+  }
 
   var bfOverlay = document.getElementById('buy-flow');
   var bfScroll = document.getElementById('bf-scroll');
@@ -4259,15 +4353,50 @@
       return;
     }
     err.hidden = true;
+    var submitBtn = ev.target.querySelector('button[type="submit"]');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '提交中…'; }
+    var cartSnapshot = bfCart.slice();
+    var totalSnapshot = bfTotal();
+    // 先把订单送到服务端（带渠道归属、金额服务端重算）；接口不通回落本地订单号，不挡客人
+    var apiItems = bfApiItems(cartSnapshot);
+    if (!apiItems) { bfFinishOrder(null, totalSnapshot, false); return; }
+    var payload = {
+      recipient: name, phone: phone, email: email,
+      address: addr + (note ? '（备注：' + note + '）' : ''),
+      wrist: wrist, items: apiItems
+    };
+    if (bfChannel) { payload.channelSlug = bfChannel.slug; }
+    function postOrder(p) {
+      return fetch(BF_API + '/api/orders', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p)
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); });
+    }
+    postOrder(payload).then(function (res) {
+      if (res.ok && res.d && res.d.order) {
+        bfFinishOrder(res.d.order.orderNo, res.d.order.amount, true);
+      } else if (payload.channelSlug) {
+        // 渠道刚失效：不挡客人，去掉归属按总部单再试一次
+        delete payload.channelSlug;
+        postOrder(payload).then(function (res2) {
+          if (res2.ok && res2.d && res2.d.order) { bfFinishOrder(res2.d.order.orderNo, res2.d.order.amount, true); }
+          else { bfFinishOrder(null, totalSnapshot, false); }
+        }).catch(function () { bfFinishOrder(null, totalSnapshot, false); });
+      } else {
+        bfFinishOrder(null, totalSnapshot, false);
+      }
+    }).catch(function () { bfFinishOrder(null, totalSnapshot, false); });
+
+    function bfFinishOrder(serverNo, total, synced) {
     var now = new Date();
     var pad = function (x) { return (x < 10 ? '0' : '') + x; };
-    var no = 'XIAN' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
+    var no = serverNo || ('XIAN' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000));
     var agent = null;
     try { agent = JSON.parse(localStorage.getItem('xian_agent') || 'null'); } catch (e) {}
     var order = {
-      no: no, ts: Date.now(), items: bfCart.slice(), total: bfTotal(),
+      no: no, ts: Date.now(), items: cartSnapshot, total: total,
       name: name, phone: phone, email: email, addr: addr, wrist: wrist, note: note,
-      agent: agent ? agent.code : null, status: '待确认'
+      agent: bfChannel ? bfChannel.slug : (agent ? agent.code : null),
+      status: '待确认', synced: !!synced
     };
     bfLastSaveOk = true;
     bfAutoMember = false;
@@ -4291,8 +4420,10 @@
     }
     bfCart = [];
     bfSave();
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '提交订单 →'; }
     bfRenderDone(order);
     bfGo(5);
+    }
   });
   function bfOrderText(o) {
     var lines = ['订单号：' + o.no, '应付：¥' + o.total + '（包邮）'];
@@ -4321,7 +4452,7 @@
       '<div class="bf-order-no">' + o.no + '</div>' +
       '<p class="bf-done-total">应付 <b>¥' + o.total + '</b> · 含邮费</p>' +
       (bfLastSaveOk ? '' : '<p class="bf-done-warn">这台设备没能保存订单记录，查订单里不会有这一单——请把订单号发给客服，或截图保存这一页。</p>') +
-      '<div class="bf-qr"><div class="bf-qr-card"><img src="images/kefu-qr.png" alt="客服企业微信二维码"><div class="bf-qr-t">客服二维码</div><div class="bf-qr-s">企业微信 · 扫码添加</div></div></div>' +
+      '<div class="bf-qr"><div class="bf-qr-card"><img src="' + bfKefuQr + '" alt="客服企业微信二维码"><div class="bf-qr-t">客服二维码</div><div class="bf-qr-s">企业微信 · 扫码添加</div></div></div>' +
       '<ol class="bf-pay-steps"><li>扫码加客服</li><li>报订单号</li><li>确认后在微信内付款</li></ol>' +
       '<p class="bf-pay-note">客服确认腕围和细节后发货，发货会通知你。</p>' +
       '<div class="bf-sum-t">订单信息</div><pre class="bf-order-sum">' + sum + '</pre>' +
