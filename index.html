@@ -4981,7 +4981,11 @@
       .then(function (res) {
         btn.disabled = false;
         btn.textContent = lcMode === 'login' ? '登 录' : '注册成为香友';
-        if (res.ok && res.d.token && (res.d.type === 'partner' || res.d.type === 'channel')) {
+        if (res.ok && res.d.token && res.d.type === 'admin') {
+          // 总部管理员：带登录状态进管理后台
+          try { localStorage.setItem('xian_admin_token', res.d.token); } catch (e) {}
+          window.location.href = '/admin';
+        } else if (res.ok && res.d.token && (res.d.type === 'partner' || res.d.type === 'channel')) {
           // 合伙人 / 渠道：带登录状态进后台
           try { localStorage.setItem('xian_partner_token', res.d.token); } catch (e) {}
           window.location.href = '/partner';
