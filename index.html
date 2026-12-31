@@ -1031,9 +1031,25 @@
     #incense .grid .card:last-child { grid-column: auto; }
   }
   #incense .card .meta { font-size: 13px; }
-  #incense .meta-row { gap: 6px; }
-  #incense .m-label { font-size: 13px; font-weight: 600; color: var(--brown-deep); letter-spacing: .1em; }
+  /* 手机排版修正（2026-12-31 Scarlett 真机指出）：旧版 flex 两栏，值栏
+     被标签挤窄，成分词组逐个掉行、四卡参差。改与素串卡一致的块级
+     通排：标签与值同行起排，折行回卡片左缘；词组仍只在标点后断。 */
+  #incense .meta-row { display: block; }
+  #incense .m-label { font-size: 13px; font-weight: 600; color: var(--brown-deep); letter-spacing: .1em; margin-right: 8px; }
   #incense .m-val { color: #57493A; }
+  @media (max-width: 559px) {
+    /* 同排两卡信息行等高：香韵／宜各预留 2 行；成分第一排（咖啡／
+       玫瑰）2 行、第二排（柚见／鹅梨，成分多）3 行，四卡齐整。 */
+    #incense .meta-row:nth-child(1) { min-height: calc(13px * 1.7 * 2); }
+    #incense .card:nth-child(1) .meta-row:nth-child(3),
+    #incense .card:nth-child(2) .meta-row:nth-child(3) { min-height: calc(13px * 1.7 * 2); }
+    #incense .card:nth-child(3) .meta-row:nth-child(3),
+    #incense .card:nth-child(4) .meta-row:nth-child(3) { min-height: calc(13px * 1.7 * 2); }
+    /* 价格行右侧签「线香 · 10g/盒」整签不折行：原字距 .22em＋内距
+       12px 使「盒」掉到第二行；收字距与内距后与 ¥68 同行放得下。 */
+    #incense .card .cat-tag { white-space: nowrap; letter-spacing: .08em; padding: 2px 7px; font-size: 11px; }
+    #incense .card .price-tag-row { gap: 6px; }
+  }
 
   /* ===== 仙日常 ===== */
   .daily { border-top: 1px solid var(--line); }
@@ -2025,7 +2041,7 @@
         <div class="name">浓情咖啡香</div>
         <div class="meta">
           <div class="meta-row"><span class="m-label">香韵</span><span class="m-val"><span class="nw">咖啡醇香起头，</span><span class="nw">木气收尾，</span><span class="nw">先醒后沉</span></span></div>
-          <div class="meta-row"><span class="m-label">宜</span><span class="m-val"><span class="nw">晨间 ·</span><span class="nw"> 书房 ·</span><span class="nw"> 案头独处</span></span></div>
+          <div class="meta-row"><span class="m-label">宜</span><span class="m-val"><span class="nw">晨间 ·</span><span class="nw"> 案头独处</span></span></div>
           <div class="meta-row"><span class="m-label">成分</span><span class="m-val"><span class="nw">咖啡豆 ·</span><span class="nw"> 檀香 ·</span><span class="nw"> 沉香</span></span></div>
         </div>
         <div class="price-tag-row"><span class="card-price">¥68</span><span class="cat-tag">线香 · 10g/盒</span></div>
@@ -2037,7 +2053,7 @@
         <div class="meta">
           <div class="meta-row"><span class="m-label">香韵</span><span class="m-val"><span class="nw">玫瑰暖香先行，</span><span class="nw">红茶醇润，</span><span class="nw">檀香托底</span></span></div>
           <div class="meta-row"><span class="m-label">宜</span><span class="m-val"><span class="nw">午后 ·</span><span class="nw"> 茶席 ·</span><span class="nw"> 独处</span></span></div>
-          <div class="meta-row"><span class="m-label">成分</span><span class="m-val"><span class="nw">红玫瑰、</span><span class="nw">武夷红茶、</span><span class="nw">檀香、</span><span class="nw">粘粉</span></span></div>
+          <div class="meta-row"><span class="m-label">成分</span><span class="m-val"><span class="nw">红玫瑰、</span><span class="nw">武夷红茶、</span><span class="nw">檀香等</span></span></div>
         </div>
         <div class="price-tag-row"><span class="card-price">¥68</span><span class="cat-tag">线香 · 10g/盒</span></div>
         <span class="card-addzone" data-incense-zone="玫瑰红茶"></span>
@@ -2048,7 +2064,7 @@
         <div class="meta">
           <div class="meta-row"><span class="m-label">香韵</span><span class="m-val"><span class="nw">柚香清亮扑面，</span><span class="nw">龙井茶气明净</span></span></div>
           <div class="meta-row"><span class="m-label">宜</span><span class="m-val"><span class="nw">晨间 ·</span><span class="nw"> 书房 ·</span><span class="nw"> 日常</span></span></div>
-          <div class="meta-row"><span class="m-label">成分</span><span class="m-val"><span class="nw">柚子叶、</span><span class="nw">柚子皮、</span><span class="nw">龙井绿茶、</span><span class="nw">沉香、</span><span class="nw">丁香、</span><span class="nw">白芷、</span><span class="nw">粘粉</span></span></div>
+          <div class="meta-row"><span class="m-label">成分</span><span class="m-val"><span class="nw">柚子皮、</span><span class="nw">龙井绿茶、</span><span class="nw">沉香等</span></span></div>
         </div>
         <div class="price-tag-row"><span class="card-price">¥68</span><span class="cat-tag">线香 · 10g/盒</span></div>
         <span class="card-addzone" data-incense-zone="柚见龙井春"></span>
@@ -2059,7 +2075,7 @@
         <div class="meta">
           <div class="meta-row"><span class="m-label">香韵</span><span class="m-val"><span class="nw">梨香清甜，</span><span class="nw">沉檀温厚，</span><span class="nw">龙脑一丝凉</span></span></div>
           <div class="meta-row"><span class="m-label">宜</span><span class="m-val"><span class="nw">夜晚 ·</span><span class="nw"> 书房 ·</span><span class="nw"> 独处</span></span></div>
-          <div class="meta-row"><span class="m-label">成分</span><span class="m-val"><span class="nw">榅桲、</span><span class="nw">沉香、</span><span class="nw">檀香、</span><span class="nw">龙脑、</span><span class="nw">苏合、</span><span class="nw">甘草、</span><span class="nw">粘粉</span></span></div>
+          <div class="meta-row"><span class="m-label">成分</span><span class="m-val"><span class="nw">榅桲、</span><span class="nw">沉香、</span><span class="nw">龙脑等</span></span></div>
         </div>
         <div class="price-tag-row"><span class="card-price">¥68</span><span class="cat-tag">线香 · 10g/盒</span></div>
         <span class="card-addzone" data-incense-zone="鹅梨王"></span>
@@ -2856,7 +2872,7 @@
     { key: 'heilongxian', name: '黑龙涎', cat: '静 · 沉木', mood: '沉暗厚重，木香深长有分量', color: '#3A2E26', scene: '独处 · 夜读', ing: '龙涎香、檀香、沉香、乳香、甘松、丁香等', flat: 'images/plain-heilongxian-card.webp', flatTone: '深褐近黑色' },
     { key: 'bailongxian', name: '白龙涎', cat: '清 · 茶香', mood: '清透浅净，气息轻而不飘', color: '#C9BBA6', scene: '通勤 · 日间', ing: '龙涎香、檀香、沉香', flat: 'images/plain-bailongxian-card.webp', flatTone: '浅米灰色' },
     { key: 'shanquanbaicha', name: '山泉白茶', cat: '清 · 茶香', mood: '白茶清雅，檀香收尾，凉而干净', color: '#97887A', scene: '晨起 · 读书 · 茶席', ing: '檀香、艾草、安吉白茶、栗花、香茅', flat: 'images/plain-shanquanbaicha-card.webp', flatTone: '米白色' },
-    { key: 'xihulongjing', name: '西湖龙井', cat: '清 · 茶香', mood: '龙井清透微凉，薄荷一丝清气', color: '#7A9B76', scene: '工作 · 晨起 · 午后', ing: '西湖龙井、侧柏叶、丁香、薄荷、茯苓', flat: 'images/plain-xihulongjing-card.webp', flatTone: '青绿色' },
+    { key: 'xihulongjing', name: '西湖龙井', cat: '清 · 茶香', mood: '龙井清凉，薄荷一丝清气', color: '#7A9B76', scene: '工作 · 晨起 · 午后', ing: '西湖龙井、侧柏叶、丁香、薄荷、茯苓', flat: 'images/plain-xihulongjing-card.webp', flatTone: '青绿色' },
     { key: 'menglingxiang', name: '梦灵香', cat: '静 · 沉木', mood: '草木暖柔，气息松弛放缓', color: '#A8A29A', scene: '晨昏 · 闲坐', ing: '薰衣草、沉香、檀香、茯神、远志、安息香等', flat: 'images/plain-menglingxiang-card.webp', flatTone: '暖灰褐色' },
     { key: 'muxixiang', name: '木樨香', cat: '舒 · 花草', mood: '桂香暖甜，温润不腻', color: '#C79A4B', scene: '访友 · 午后 · 日常', ing: '桂花、檀香、沉香、安息香、丁香等', flat: 'images/plain-muxixiang-card.webp', flatTone: '金桂黄色' },
     { key: 'meiguiqixia', name: '玫瑰栖霞', cat: '舒 · 花草', mood: '玫瑰如晚霞，柔润不甜腻', color: '#B98A84', scene: '日常 · 访友 · 出行', ing: '玫瑰花、陈皮、檀香、当归等', flat: 'images/plain-meiguiqixia-card.webp', flatTone: '灰玫瑰粉色' },
@@ -3458,7 +3474,7 @@
   var CX_CN = ['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾', '拾壹', '拾贰', '拾叁', '拾肆', '拾伍', '拾陆'];
   var CX_PRODUCTS = [
     { id: 'baicha', plainKey: 'shanquanbaicha', name: '山泉白茶', group: '茶香', mood: '白茶清雅，檀香收尾，凉而干净', cold: 1, str: 2, wx: '木', color: '米白', kw: '清', scene: '晨起 · 读书 · 茶席', diff: '茶香系里最干净的一款' },
-    { id: 'longjing', plainKey: 'xihulongjing', name: '西湖龙井', group: '茶香', mood: '龙井清透微凉，薄荷一丝清气', cold: 1, str: 2, wx: '木', color: '青绿', kw: '透', scene: '工作 · 晨起 · 午后', diff: '茶香系里最利落的一款' },
+    { id: 'longjing', plainKey: 'xihulongjing', name: '西湖龙井', group: '茶香', mood: '龙井清凉，薄荷一丝清气', cold: 1, str: 2, wx: '木', color: '青绿', kw: '透', scene: '工作 · 晨起 · 午后', diff: '茶香系里最利落的一款' },
     { id: 'bailongxian', plainKey: 'bailongxian', name: '白龙涎', group: '茶香', mood: '清透浅净，气息轻而不飘', cold: 2, str: 1, wx: '金', color: '浅米灰', kw: '浅', scene: '通勤 · 日间', diff: '八款里最轻、最浅的一款' },
     { id: 'heilongxian', plainKey: 'heilongxian', name: '黑龙涎', group: '沉木', mood: '沉暗厚重，木香深长有分量', cold: 4, str: 5, wx: '水', color: '深褐近黑', kw: '沉', scene: '独处 · 夜读', diff: '八款里最沉、最深的一款' },
     { id: 'zhangzhongxiang', plainKey: 'zhangzhongxiang', name: '帐中香', group: '沉木', mood: '幽室暖香，书香与木香交织', cold: 4, str: 4, wx: '土', color: '深红褐', kw: '稳', scene: '静坐 · 独处 · 夜晚', diff: '沉木系里最稳的一款' },
